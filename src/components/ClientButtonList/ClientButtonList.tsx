@@ -8,14 +8,20 @@ interface Props {
 }
 
 const ClientButtonList: React.FC<Props> = ({clientsList, clientsLayer}) => {
-    const [client, setClient] = useState("none")
+    const [selectedClient, setClient] = useState("none")
+
+    let clients = []
+
+    clientsList.forEach((clientOption) => {
+        clients.push(
+            <div>
+                <ClientButton clientName={clientOption} selectedClient={selectedClient} selectedLayer={clientsLayer}
+                              setClient={setClient}/>
+            </div>)
+    })
 
     return (
-        <div>
-            <ClientButton clientName={clientsList[0]} selectedClient={client} selectedLayer={clientsLayer} setClient={setClient}/>
-            <ClientButton clientName={clientsList[1]} selectedClient={client} selectedLayer={clientsLayer} setClient={setClient}/>
-            <ClientButton clientName={clientsList[2]} selectedClient={client} selectedLayer={clientsLayer} setClient={setClient}/>
-        </div>
+        <div>{clients}</div>
     );
 }
 
