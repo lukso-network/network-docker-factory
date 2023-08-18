@@ -1,1 +1,1 @@
-export { default } from './ClientButtonList';
+export {default} from './ClientButtonList';

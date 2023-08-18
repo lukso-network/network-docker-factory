@@ -6,13 +6,15 @@ interface Props {
     setClient: (value: (((prevState: string) => string) | string)) => void,
 }
 
-const ClientButton: React.FC<Props> = ({ clientName, selectedClient, setClient }) => {
+const ClientButton: React.FC<Props> = ({clientName, selectedClient, setClient}) => {
     return (
         <div>
             <input
                 type="checkbox"
-                checked={selectedClient===clientName}
-                onChange={() => {setClient(clientName)}}
+                checked={selectedClient === clientName}
+                onChange={() => {
+                    setClient(clientName)
+                }}
             />
             {clientName}
         </div>
