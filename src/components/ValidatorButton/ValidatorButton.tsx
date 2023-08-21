@@ -1,19 +1,23 @@
-import React, { useState } from 'react';
+import React from "react";
 
-const ValidatorButton: React.FC = () => {
-  const [isValidator, setValidator] = useState(false);
-  return (
-    <div>
-      <input
-        type="checkbox"
-        checked={isValidator}
-        onChange={() => {
-          setValidator(!isValidator);
-        }}
-      />
-      Run as Validator?
-    </div>
-  );
-};
+interface Props {
+    isValidator: boolean
+    setValidator: (value: (((prevState: boolean) => boolean) | boolean)) => void
+}
+
+const ValidatorButton: React.FC<Props> = ({isValidator, setValidator}) => {
+    return (
+        <div>
+            <input
+                type="checkbox"
+                checked={isValidator}
+                onChange={() => {
+                    setValidator(!isValidator)
+                }}
+            />
+            Run as Validator?
+        </div>
+    );
+}
 
 export default ValidatorButton;

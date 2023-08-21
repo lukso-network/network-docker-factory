@@ -4,9 +4,10 @@ import services from "@/docker/services";
 interface Props {
     selectedExec: string
     selectedCons: string
+    isValidator: boolean
 }
 
-const ServiceBox: React.FC<Props> = ({selectedExec, selectedCons}) => {
+const ServiceBox: React.FC<Props> = ({selectedExec, selectedCons, isValidator}) => {
     if (selectedExec === "none" && selectedCons === "none") {
         return (
             <div>
