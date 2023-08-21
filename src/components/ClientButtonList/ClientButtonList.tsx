@@ -10,7 +10,7 @@ interface Props {
 const ClientButtonList: React.FC<Props> = ({clientsList, clientsLayer}) => {
     const [selectedClient, setClient] = useState("none")
 
-    let clients = []
+    let clients: React.JSX.Element[] = []
 
     clientsList.forEach((clientOption) => {
         clients.push(

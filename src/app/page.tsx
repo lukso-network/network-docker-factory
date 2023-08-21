@@ -9,8 +9,8 @@ export default function Home() {
             <h1>Docker factory 🚢🏭</h1>
             <div className="flex flex-row gap-4 grow">
                 <div>
-                    <ClientButtonList clientsList={["Geth", "Erigon", "Besu"]}/>
-                    <ClientButtonList clientsList={["Prysm", "Lighthouse", "Teku"]}/>
+                    <ClientButtonList clientsList={["Geth", "Erigon", "Besu"]} clientsLayer={"Execution"}/>
+                    <ClientButtonList clientsList={["Prysm", "Lighthouse", "Teku"]} clientsLayer={"Consensus"}/>
                     <ValidatorButton/>
                 </div>
                 <div>
