@@ -1,14 +1,14 @@
 import React from "react";
-import services from "@/docker/services";
+import {Client, clientServices, validatorServices} from "@/docker/services";
 
 interface Props {
-    selectedExec: string
-    selectedCons: string
+    selectedExec: Client
+    selectedCons: Client
     isValidator: boolean
 }
 
 const ServiceBox: React.FC<Props> = ({selectedExec, selectedCons, isValidator}) => {
-    if (selectedExec === "none" && selectedCons === "none") {
+    if (selectedExec === Client.NONE && selectedCons === Client.NONE) {
         return (
             <div>
                 Please select your clients!
@@ -16,11 +16,18 @@ const ServiceBox: React.FC<Props> = ({selectedExec, selectedCons, isValidator}) 
         )
     }
 
+    let validatorService: string | undefined = ""
+    if (isValidator) {
+        validatorService = validatorServices.get(selectedCons)
+    }
+
     return (
         <div>
-            version: 3.8 <br />
-            services: <br />
-            {services.get(selectedExec)}{services.get(selectedCons)}
+            version: 3.8 <br/>
+            services: <br/>
+            {clientServices.get(selectedExec)}
+            {clientServices.get(selectedCons)}
+            {validatorService}
         </div>
     )
 }

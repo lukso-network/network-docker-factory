@@ -1,31 +1,28 @@
 import React from 'react';
+import {Client, clientNames} from "@/docker";
 
 interface Props {
-  clientName: string;
-  selectedClient: string;
-  selectedLayer: string;
-  setClient: (value: ((prevState: string) => string) | string) => void;
+
+    client: Client,
+    selectedClient: Client,
+    selectedLayer: string,
+    setClient: (value: (((prevState: Client) => Client) | Client)) => void,
 }
 
-const ClientButton: React.FC<Props> = ({
-  clientName,
-  selectedClient,
-  selectedLayer,
-  setClient,
-}) => {
-  return (
-    <div>
-      <input
-        type="radio"
-        name={selectedLayer}
-        checked={selectedClient === clientName}
-        onChange={() => {
-          setClient(clientName);
-        }}
-      />
-      {clientName}
-    </div>
-  );
-};
+const ClientButton: React.FC<Props> = ({client, selectedClient, selectedLayer, setClient}) => {
+    return (
+        <div>
+            <input
+                type="radio"
+                name={selectedLayer}
+                checked={selectedClient === client}
+                onChange={() => {
+                    setClient(client)
+                }}
+            />
+            {clientNames.get(client)}
+        </div>
+    );
+}
 
 export default ClientButton;

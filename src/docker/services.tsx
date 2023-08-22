@@ -236,15 +236,160 @@ const tekuTemplate: string = `
         max-size: "100m"
 `
 
-const services = new Map<string, string>([
-    ["Geth", gethTemplate],
-    ["Erigon", erigonTemplate],
-    ["Besu", besuTemplate],
-    ["Prysm", prysmTemplate],
-    ["Lighthouse", lighthouseTemplate],
-    ["Teku", tekuTemplate],
+const prysmValidatorTemplate: string = `
+  prysm_validator_import:
+    image: prysmaticlabs/prysm-validator:v4.0.3
+    container_name: prysm_validator_import
+    volumes:
+      - $KEYSTORES_VOLUME:/keystore
+      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - $TMP_VOLUME:/tmp/secrets
+    command: >
+      accounts import
+      --accept-terms-of-use
+      --keys-dir=/keystore
+      --wallet-dir=/keystore/prysm
+      --wallet-password-file=/tmp/secrets/password.txt
+      --account-password-file=/tmp/secrets/password.txt
+
+  prysm_validator:
+    image: prysmaticlabs/prysm-validator:v4.0.3
+    container_name: prysm_validator
+    depends_on:
+      prysm_beacon:
+        condition: service_started
+      prysm_validator_import:
+        condition: service_completed_successfully
+    volumes:
+      - $KEYSTORES_VOLUME:/keystore
+      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - $CONFIGS_VOLUME:/configs
+      - $TMP_VOLUME:/tmp/secrets
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      --accept-terms-of-use
+      --datadir /validator_data
+      --wallet-dir /keystore/prysm
+      --wallet-password-file /tmp/secrets/password.txt
+      --chain-config-file /configs/config.yaml
+      --monitoring-host 0.0.0.0
+      --grpc-gateway-host 0.0.0.0
+      --rpc-host 0.0.0.0
+      --suggested-fee-recipient $FEE_RECIPIENT
+    network_mode: host
+    logging:
+      driver: "local"
+      options:
+        max-size: "100m"`
+
+const lighthouseValidatorTemplate: string = `
+  lighthouse-validator-import:
+    image: sigp/lighthouse:$LIGHTHOUSE_VERSION
+    container_name: lighthouse-validator-import
+    volumes:
+      - $KEYSTORE_VOLUME:/keystore
+      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - $TMP_VOLUME:/tmp/secrets
+    command: >
+      lighthouse am validator import
+      --datadir=/validator_data
+      --directory=/keystore
+      --password-file=/tmp/secrets/password.txt
+      --reuse-password
+
+  lighthouse-validator:
+    image: sigp/lighthouse:$LIGHTHOUSE_VERSION
+    container_name: lighthouse-validator
+    depends_on:
+      lighthouse:
+        condition: service_started
+      lighthouse-validator-import:
+        condition: service_completed_successfully
+    volumes:
+      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - $CONFIGS_VOLUME:/configs
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      lighthouse vc
+      --testnet-dir=/configs/shared
+      --validators-dir=/validator_data/validators
+      --beacon-nodes=http://127.0.0.1:4000
+      --init-slashing-protection
+      --http
+      --http-port=5062
+      --metrics
+      --metrics-port=5057
+    network_mode: host`
+
+const tekuValidatorTemplate: string = `
+  teku:
+    image: consensys/teku:$TEKU_VERSION
+    container_name: teku
+    volumes:
+      - $CONSENSUS_DATA_VOLUME:/consensus_data
+      - $CONFIGS_VOLUME:/configs
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      --initial-state /configs/genesis.ssz
+      --network /configs/config.yaml
+      --data-path /consensus_data
+      --p2p-discovery-bootnodes $CONSENSUS_BOOTSTRAP_NODE_1
+      --ee-endpoint http://localhost:8551
+      --ee-jwt-secret-file /configs/jwt.hex
+      --validators-proposer-default-fee-recipient $FEE_RECIPIENT
+      --p2p-interface 0.0.0.0
+      --p2p-port 9000
+      --p2p-peer-lower-bound 0
+      --p2p-peer-upper-bound 250
+      --p2p-subscribe-all-subnets-enabled
+      --metrics-enabled
+      --metrics-interface 0.0.0.0
+      --rest-api-enabled
+      --rest-api-host-allowlist=*
+      --rest-api-interface 0.0.0.0
+      --rest-api-cors-origins=*
+    network_mode: host
+    logging:
+      driver: "local"
+      options:
+        max-size: "100m"` // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
+
+export enum Client {
+    NONE,
+    GETH,
+    ERIGON,
+    BESU,
+    PRYSM,
+    LIGHTHOUSE,
+    TEKU,
+}
+
+export const clientNames = new Map<Client, string>([
+    [Client.GETH, "Geth"],
+    [Client.ERIGON, "Erigon"],
+    [Client.BESU, "Besu"],
+    [Client.PRYSM, "Prysm"],
+    [Client.LIGHTHOUSE, "Lighthouse"],
+    [Client.TEKU, "Teku"],
 ])
 
+export const clientServices = new Map<Client, string>([
+    [Client.GETH, gethTemplate],
+    [Client.ERIGON, erigonTemplate],
+    [Client.BESU, besuTemplate],
+    [Client.PRYSM, prysmTemplate],
+    [Client.LIGHTHOUSE, lighthouseTemplate],
+    [Client.TEKU, tekuTemplate],
+])
 
-
-export default services
+export const validatorServices = new Map<Client, string>([
+    [Client.PRYSM, prysmValidatorTemplate],
+    [Client.LIGHTHOUSE, lighthouseValidatorTemplate],
+    [Client.TEKU, tekuValidatorTemplate]
+])
