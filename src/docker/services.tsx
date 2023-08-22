@@ -128,8 +128,6 @@ const prysmTemplate: string = `
   prysm_beacon:
     image: prysmaticlabs/prysm-beacon-chain:$PRYSM_BEACON_VERSION
     container_name: prysm_beacon
-    depends_on:
-      - geth
     volumes:
       - $CONSENSUS_DATA_VOLUME:/consensus_data
       - $CONFIGS_VOLUME:/configs
@@ -168,8 +166,6 @@ const lighthouseTemplate: string = `
     image: sigp/lighthouse:$LIGHTHOUSE_VERSION
     container_name: lighthouse
     restart: unless-stopped
-    depends_on:
-      - geth
     volumes:
       - $CONSENSUS_DATA_VOLUME:/consensus_data
       - $CONFIGS_VOLUME:/configs
