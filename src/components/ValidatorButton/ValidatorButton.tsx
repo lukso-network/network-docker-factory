@@ -1,14 +1,18 @@
-import React, { useState } from 'react';
+import React from 'react';
 
-const ValidatorButton: React.FC = () => {
-  const [isValidator, setValidator] = useState(false);
+interface Props {
+  isValidator: boolean;
+  setValidator: (newValue: boolean) => void;
+}
+
+const ValidatorButton: React.FC<Props> = ({ isValidator, setValidator }) => {
   return (
     <div>
       <input
         type="checkbox"
         checked={isValidator}
-        onChange={() => {
-          setValidator(!isValidator);
+        onChange={(event) => {
+          setValidator(event.target.checked);
         }}
       />
       Run as Validator?
