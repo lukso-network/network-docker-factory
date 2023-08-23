@@ -1,11 +1,11 @@
 'use client';
 
+import { useState } from 'react';
+
 import ClientButtonList from '@/components/ClientButtonList';
 import ValidatorButton from '@/components/ValidatorButton';
 import ServiceBox from '@/components/ServiceBox';
-
 import { Client } from '@/docker/services';
-import { useState } from 'react';
 
 export default function Home() {
   const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
@@ -42,8 +42,8 @@ export default function Home() {
         </div>
         <div>
           <ServiceBox
-            selectedExec={selectedExecution}
-            selectedCons={selectedConsensus}
+            executionClient={selectedExecution}
+            consensusClient={selectedConsensus}
             isValidator={isValidator}
           />
         </div>
