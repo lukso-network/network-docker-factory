@@ -16,7 +16,7 @@ const ClientButtonList: React.FC<Props> = ({
   selectedClient,
   onChange,
 }) => {
-  let clients: React.JSX.Element[] = [];
+  const clients: React.JSX.Element[] = [];
 
   clientsList.forEach((clientOption) => {
     clients.push(
