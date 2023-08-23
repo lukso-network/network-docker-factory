@@ -7,13 +7,16 @@ jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout 🛎️
+      - name: 🛎️ Checkout
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
 
-      - name: Install ⚙️
+      - name: ⚙️ Install
         run: npm i
 
-      - name: Build
+      - name: 💅 Lint
+        run: npm run lint
+
+      - name: 👨‍🏭 Build
         run: npm run build
