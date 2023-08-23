@@ -1,1 +1,6 @@
-export {Client, clientNames, clientServices, validatorServices} from "./services"
+export {
+  Client,
+  clientNames,
+  clientServices,
+  validatorServices,
+} from './services';

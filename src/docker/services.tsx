@@ -46,7 +46,7 @@ const gethTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"
-`
+`;
 const erigonTemplate: string = `
   init-erigon:
     image: thorax/erigon:$ERIGON_VERSION
@@ -90,7 +90,7 @@ const erigonTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"`
+        max-size: "100m"`;
 
 const besuTemplate: string = `
   besu:
@@ -122,7 +122,7 @@ const besuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"
-`
+`;
 
 const prysmTemplate: string = `
   prysm_beacon:
@@ -160,7 +160,7 @@ const prysmTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"
-`
+`;
 const lighthouseTemplate: string = `
   lighthouse:
     image: sigp/lighthouse:$LIGHTHOUSE_VERSION
@@ -194,7 +194,7 @@ const lighthouseTemplate: string = `
       - --boot-nodes=$CONSENSUS_BOOT_NODES
       - --slots-per-restore-point=32
     network_mode: host
-`
+`;
 
 const tekuTemplate: string = `
   teku:
@@ -230,7 +230,7 @@ const tekuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"
-`
+`;
 
 const prysmValidatorTemplate: string = `
   prysm_validator_import:
@@ -278,7 +278,7 @@ const prysmValidatorTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"`
+        max-size: "100m"`;
 
 const lighthouseValidatorTemplate: string = `
   lighthouse-validator-import:
@@ -319,7 +319,7 @@ const lighthouseValidatorTemplate: string = `
       --http-port=5062
       --metrics
       --metrics-port=5057
-    network_mode: host`
+    network_mode: host`;
 
 const tekuValidatorTemplate: string = `
   teku:
@@ -354,38 +354,38 @@ const tekuValidatorTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"` // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
+        max-size: "100m"`; // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
 
 export enum Client {
-    NONE,
-    GETH,
-    ERIGON,
-    BESU,
-    PRYSM,
-    LIGHTHOUSE,
-    TEKU,
+  NONE,
+  GETH,
+  ERIGON,
+  BESU,
+  PRYSM,
+  LIGHTHOUSE,
+  TEKU,
 }
 
 export const clientNames = new Map<Client, string>([
-    [Client.GETH, "Geth"],
-    [Client.ERIGON, "Erigon"],
-    [Client.BESU, "Besu"],
-    [Client.PRYSM, "Prysm"],
-    [Client.LIGHTHOUSE, "Lighthouse"],
-    [Client.TEKU, "Teku"],
-])
+  [Client.GETH, 'Geth'],
+  [Client.ERIGON, 'Erigon'],
+  [Client.BESU, 'Besu'],
+  [Client.PRYSM, 'Prysm'],
+  [Client.LIGHTHOUSE, 'Lighthouse'],
+  [Client.TEKU, 'Teku'],
+]);
 
 export const clientServices = new Map<Client, string>([
-    [Client.GETH, gethTemplate],
-    [Client.ERIGON, erigonTemplate],
-    [Client.BESU, besuTemplate],
-    [Client.PRYSM, prysmTemplate],
-    [Client.LIGHTHOUSE, lighthouseTemplate],
-    [Client.TEKU, tekuTemplate],
-])
+  [Client.GETH, gethTemplate],
+  [Client.ERIGON, erigonTemplate],
+  [Client.BESU, besuTemplate],
+  [Client.PRYSM, prysmTemplate],
+  [Client.LIGHTHOUSE, lighthouseTemplate],
+  [Client.TEKU, tekuTemplate],
+]);
 
 export const validatorServices = new Map<Client, string>([
-    [Client.PRYSM, prysmValidatorTemplate],
-    [Client.LIGHTHOUSE, lighthouseValidatorTemplate],
-    [Client.TEKU, tekuValidatorTemplate]
-])
+  [Client.PRYSM, prysmValidatorTemplate],
+  [Client.LIGHTHOUSE, lighthouseValidatorTemplate],
+  [Client.TEKU, tekuValidatorTemplate],
+]);

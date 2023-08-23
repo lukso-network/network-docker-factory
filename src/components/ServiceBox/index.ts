@@ -1,1 +1,1 @@
-export {default} from "./ServiceBox"
+export { default } from './ServiceBox';
