@@ -18,15 +18,15 @@ const ServiceBox: React.FC<Props> = ({
 
   let validatorService: string | undefined = '';
   if (isValidator) {
-    validatorService = validatorServices.get(selectedCons);
+    validatorService = validatorServices[selectedCons];
   }
 
   return (
     <pre>
       version: 3.8 <br />
       services: <br />
-      {clientServices.get(selectedExec)}
-      {clientServices.get(selectedCons)}
+      {clientServices[selectedExec]}
+      {clientServices[selectedCons]}
       {validatorService}
     </pre>
   );

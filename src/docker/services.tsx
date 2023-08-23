@@ -366,17 +366,17 @@ export enum Client {
   TEKU = 'Teku',
 }
 
-export const clientServices = new Map<Client, string>([
-  [Client.GETH, gethTemplate],
-  [Client.ERIGON, erigonTemplate],
-  [Client.BESU, besuTemplate],
-  [Client.PRYSM, prysmTemplate],
-  [Client.LIGHTHOUSE, lighthouseTemplate],
-  [Client.TEKU, tekuTemplate],
-]);
+export const clientServices = {
+  [Client.GETH]: gethTemplate,
+  [Client.ERIGON]: erigonTemplate,
+  [Client.BESU]: besuTemplate,
+  [Client.PRYSM]: prysmTemplate,
+  [Client.LIGHTHOUSE]: lighthouseTemplate,
+  [Client.TEKU]: tekuTemplate,
+};
 
-export const validatorServices = new Map<Client, string>([
-  [Client.PRYSM, prysmValidatorTemplate],
-  [Client.LIGHTHOUSE, lighthouseValidatorTemplate],
-  [Client.TEKU, tekuValidatorTemplate],
-]);
+export const validatorServices = {
+  [Client.PRYSM]: prysmValidatorTemplate,
+  [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
+  [Client.TEKU]: tekuValidatorTemplate,
+};
