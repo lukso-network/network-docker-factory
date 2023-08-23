@@ -8,9 +8,9 @@ import { Client } from '@/docker/services';
 import { useState } from 'react';
 
 export default function Home() {
-  const [selectedExecution, setExecClient] = useState(Client.NONE);
-  const [selectedConsensus, setConsClient] = useState(Client.NONE);
-  const [isValidator, setValidator] = useState(false);
+  const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
+  const [selectedConsensus, setSelectedConsensus] = useState(Client.NONE);
+  const [isValidator, setIsValidator] = useState(false);
 
   return (
     <main className="flex min-h-screen flex-col items-center justify-between p-24">
@@ -21,29 +21,31 @@ export default function Home() {
             clientsList={[Client.GETH, Client.ERIGON, Client.BESU]}
             clientsLayer={'Execution'}
             selectedClient={selectedExecution}
-            setClient={setExecClient}
+            onChange={(newValue) => {
+              setSelectedExecution(newValue);
+            }}
           />
           <ClientButtonList
             clientsList={[Client.PRYSM, Client.LIGHTHOUSE, Client.TEKU]}
             clientsLayer={'Consensus'}
             selectedClient={selectedConsensus}
-            setClient={setConsClient}
+            onChange={(newValue) => {
+              setSelectedConsensus(newValue);
+            }}
           />
           <ValidatorButton
             isValidator={isValidator}
-            setValidator={setValidator}
+            setValidator={(newValue) => {
+              setIsValidator(newValue);
+            }}
           />
         </div>
         <div>
-          <pre>
-            <div>
-              <ServiceBox
-                selectedExec={selectedExecution}
-                selectedCons={selectedConsensus}
-                isValidator={isValidator}
-              />
-            </div>
-          </pre>
+          <ServiceBox
+            selectedExec={selectedExecution}
+            selectedCons={selectedConsensus}
+            isValidator={isValidator}
+          />
         </div>
       </div>
     </main>

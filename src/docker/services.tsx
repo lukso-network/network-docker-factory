@@ -357,23 +357,14 @@ const tekuValidatorTemplate: string = `
         max-size: "100m"`; // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
 
 export enum Client {
-  NONE,
-  GETH,
-  ERIGON,
-  BESU,
-  PRYSM,
-  LIGHTHOUSE,
-  TEKU,
+  NONE = 'None',
+  GETH = 'Geth',
+  ERIGON = 'Erigon',
+  BESU = 'Besu',
+  PRYSM = 'Prysm',
+  LIGHTHOUSE = 'Lighthouse',
+  TEKU = 'Teku',
 }
-
-export const clientNames = new Map<Client, string>([
-  [Client.GETH, 'Geth'],
-  [Client.ERIGON, 'Erigon'],
-  [Client.BESU, 'Besu'],
-  [Client.PRYSM, 'Prysm'],
-  [Client.LIGHTHOUSE, 'Lighthouse'],
-  [Client.TEKU, 'Teku'],
-]);
 
 export const clientServices = new Map<Client, string>([
   [Client.GETH, gethTemplate],

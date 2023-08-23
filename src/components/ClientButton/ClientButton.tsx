@@ -1,18 +1,18 @@
 import React from 'react';
-import { Client, clientNames } from '@/docker';
+import { Client } from '@/docker';
 
 interface Props {
   client: Client;
   selectedClient: Client;
   selectedLayer: string;
-  setClient: (value: ((prevState: Client) => Client) | Client) => void;
+  onChange: (newValue) => void;
 }
 
 const ClientButton: React.FC<Props> = ({
   client,
   selectedClient,
   selectedLayer,
-  setClient,
+  onChange,
 }) => {
   return (
     <div>
@@ -21,10 +21,10 @@ const ClientButton: React.FC<Props> = ({
         name={selectedLayer}
         checked={selectedClient === client}
         onChange={() => {
-          setClient(client);
+          onChange(client);
         }}
       />
-      {clientNames.get(client)}
+      {client}
     </div>
   );
 };

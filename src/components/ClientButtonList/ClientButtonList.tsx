@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 
 import ClientButton from '@/components/ClientButton';
 import { Client } from '@/docker/services';
@@ -7,14 +7,14 @@ interface Props {
   clientsList: Client[];
   clientsLayer: string;
   selectedClient: Client;
-  setClient: (value: ((prevState: Client) => Client) | Client) => void;
+  onChange: (newValue) => void;
 }
 
 const ClientButtonList: React.FC<Props> = ({
   clientsList,
   clientsLayer,
   selectedClient,
-  setClient,
+  onChange,
 }) => {
   let clients: React.JSX.Element[] = [];
 
@@ -25,7 +25,7 @@ const ClientButtonList: React.FC<Props> = ({
           client={clientOption}
           selectedClient={selectedClient}
           selectedLayer={clientsLayer}
-          setClient={setClient}
+          onChange={onChange}
         />
       </div>,
     );

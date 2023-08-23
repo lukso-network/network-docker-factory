@@ -2,7 +2,7 @@ import React from 'react';
 
 interface Props {
   isValidator: boolean;
-  setValidator: (value: ((prevState: boolean) => boolean) | boolean) => void;
+  setValidator: (newValue) => void;
 }
 
 const ValidatorButton: React.FC<Props> = ({ isValidator, setValidator }) => {
@@ -11,8 +11,8 @@ const ValidatorButton: React.FC<Props> = ({ isValidator, setValidator }) => {
       <input
         type="checkbox"
         checked={isValidator}
-        onChange={() => {
-          setValidator(!isValidator);
+        onChange={(event) => {
+          setValidator(event.target.checked);
         }}
       />
       Run as Validator?

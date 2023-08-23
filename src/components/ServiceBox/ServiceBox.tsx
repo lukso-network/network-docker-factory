@@ -22,13 +22,13 @@ const ServiceBox: React.FC<Props> = ({
   }
 
   return (
-    <div>
+    <pre>
       version: 3.8 <br />
       services: <br />
       {clientServices.get(selectedExec)}
       {clientServices.get(selectedCons)}
       {validatorService}
-    </div>
+    </pre>
   );
 };
 
