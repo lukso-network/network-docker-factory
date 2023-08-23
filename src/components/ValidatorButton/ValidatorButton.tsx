@@ -2,7 +2,7 @@ import React from 'react';
 
 interface Props {
   isValidator: boolean;
-  setValidator: (newValue) => void;
+  setValidator: (newValue: boolean) => void;
 }
 
 const ValidatorButton: React.FC<Props> = ({ isValidator, setValidator }) => {

@@ -6,7 +6,7 @@ interface Props {
   client: Client;
   selectedClient: Client;
   selectedLayer: string;
-  onChange: (newValue) => void;
+  onChange: (newValue: Client) => void;
 }
 
 const ClientButton: React.FC<Props> = ({

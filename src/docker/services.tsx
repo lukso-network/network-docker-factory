@@ -367,6 +367,7 @@ export enum Client {
 }
 
 export const clientServices = {
+  [Client.NONE]: '',
   [Client.GETH]: gethTemplate,
   [Client.ERIGON]: erigonTemplate,
   [Client.BESU]: besuTemplate,
@@ -376,6 +377,10 @@ export const clientServices = {
 };
 
 export const validatorServices = {
+  [Client.NONE]: '',
+  [Client.GETH]: '',
+  [Client.ERIGON]: '',
+  [Client.BESU]: '',
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
