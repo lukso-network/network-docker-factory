@@ -1,1 +1,1 @@
-export {default} from './ValidatorButton';
+export { default } from './ValidatorButton';
