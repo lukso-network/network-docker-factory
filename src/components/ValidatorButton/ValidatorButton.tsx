@@ -15,7 +15,7 @@ const ValidatorButton: React.FC<Props> = ({ isValidator, setValidator }) => {
           setValidator(event.target.checked);
         }}
       />
-      Run as Validator?
+      {`    Run as Validator?`}
     </div>
   );
 };

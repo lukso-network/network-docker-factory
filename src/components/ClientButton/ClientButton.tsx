@@ -1,6 +1,7 @@
 import React from 'react';
 
 import { Client } from '@/docker';
+import styles from './styles.module.scss';
 
 interface Props {
   client: Client;
@@ -16,7 +17,7 @@ const ClientButton: React.FC<Props> = ({
   onChange,
 }) => {
   return (
-    <div>
+    <div className={styles.clientButton}>
       <input
         type="radio"
         name={selectedLayer}
@@ -25,7 +26,7 @@ const ClientButton: React.FC<Props> = ({
           onChange(client);
         }}
       />
-      {client}
+      {`  ${client}`}
     </div>
   );
 };

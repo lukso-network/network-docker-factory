@@ -2,6 +2,7 @@ import React from 'react';
 
 import ClientButton from '@/components/ClientButton';
 import { Client } from '@/docker/services';
+import styles from './ClientButtonStyles.module.scss';
 
 interface Props {
   clientsList: Client[];
@@ -31,7 +32,12 @@ const ClientButtonList: React.FC<Props> = ({
     );
   });
 
-  return <div>{clients}</div>;
+  return (
+    <div>
+      <h1 className={styles.clientListHeader}>{clientsLayer} clients:</h1>
+      <pre className={styles.clientList}>{clients}</pre>
+    </div>
+  );
 };
 
 export default ClientButtonList;
