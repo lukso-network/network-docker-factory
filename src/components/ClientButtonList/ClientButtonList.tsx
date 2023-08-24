@@ -33,9 +33,9 @@ const ClientButtonList: React.FC<Props> = ({
   });
 
   return (
-    <div>
+    <div className={styles.clientList}>
       <h1 className={styles.clientListHeader}>{clientsLayer} clients:</h1>
-      <pre className={styles.clientList}>{clients}</pre>
+      <pre>{clients}</pre>
     </div>
   );
 };
