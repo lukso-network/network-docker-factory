@@ -45,8 +45,8 @@ const gethTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"
-`;
+        max-size: "100m"`;
+
 const erigonTemplate: string = `
   init-erigon:
     image: thorax/erigon:$ERIGON_VERSION
@@ -116,13 +116,11 @@ const besuTemplate: string = `
       --bootnodes="$EXECUTION_BOOTSTRAP_NODE_1,$EXECUTION_BOOTSTRAP_NODE_2"
       --metrics-enabled
       --metrics-host="0.0.0.0"
-    
     network_mode: host
     logging:
       driver: "local"
       options:
-        max-size: "100m"
-`;
+        max-size: "100m"`;
 
 const prysmTemplate: string = `
   prysm_beacon:
@@ -159,8 +157,8 @@ const prysmTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"
-`;
+        max-size: "100m"`;
+
 const lighthouseTemplate: string = `
   lighthouse:
     image: sigp/lighthouse:$LIGHTHOUSE_VERSION
@@ -193,8 +191,7 @@ const lighthouseTemplate: string = `
       - --suggested-fee-recipient=$FEE_RECIPIENT
       - --boot-nodes=$CONSENSUS_BOOT_NODES
       - --slots-per-restore-point=32
-    network_mode: host
-`;
+    network_mode: host`;
 
 const tekuTemplate: string = `
   teku:
@@ -229,8 +226,7 @@ const tekuTemplate: string = `
     logging:
       driver: "local"
       options:
-        max-size: "100m"
-`;
+        max-size: "100m"`;
 
 const prysmValidatorTemplate: string = `
   prysm_validator_import:

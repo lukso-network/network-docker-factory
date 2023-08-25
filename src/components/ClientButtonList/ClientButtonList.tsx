@@ -20,14 +20,12 @@ const ClientButtonList: React.FC<Props> = ({
 
   clientsList.forEach((clientOption) => {
     clients.push(
-      <div>
-        <ClientButton
-          client={clientOption}
-          selectedClient={selectedClient}
-          selectedLayer={clientsLayer}
-          onChange={onChange}
-        />
-      </div>,
+      <ClientButton
+        client={clientOption}
+        selectedClient={selectedClient}
+        selectedLayer={clientsLayer}
+        onChange={onChange}
+      />,
     );
   });
 
