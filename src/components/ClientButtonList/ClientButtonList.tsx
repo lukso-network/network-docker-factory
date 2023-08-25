@@ -2,7 +2,7 @@ import React from 'react';
 
 import ClientButton from '@/components/ClientButton';
 import { Client } from '@/docker/services';
-import styles from './ClientButtonStyles.module.scss';
+import styles from './ClientButtonList.module.scss';
 
 interface Props {
   clientsList: Client[];

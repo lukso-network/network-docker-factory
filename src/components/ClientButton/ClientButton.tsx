@@ -1,7 +1,7 @@
 import React from 'react';
 
 import { Client } from '@/docker';
-import styles from './styles.module.scss';
+import styles from './ClientButton.module.scss';
 
 interface Props {
   client: Client;
