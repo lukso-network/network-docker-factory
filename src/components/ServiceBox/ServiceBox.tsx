@@ -1,9 +1,9 @@
 import React from 'react';
-
-import { Client, clientServices, validatorServices } from '@/docker/services';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { atomOneDark } from 'react-syntax-highlighter/dist/cjs/styles/hljs';
+
 import styles from './ServiceBox.module.scss';
+import { Client, clientServices, validatorServices } from '@/docker/services';
 
 interface Props {
   executionClient: Client;

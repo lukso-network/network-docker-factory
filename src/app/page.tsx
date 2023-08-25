@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 import ClientButtonList from '@/components/ClientButtonList';
 import ValidatorButton from '@/components/ValidatorButton';
@@ -14,11 +14,12 @@ export default function Home() {
   const [isValidator, setIsValidator] = useState(false);
 
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <h1 className={styles.dockerHeader}>Docker factory 🚢🏭</h1>
+    <main className="flex min-h-screen flex-col items-center p-24">
+      <h1 className={styles.dockerHeader}>LUKSO Docker factory 🚢🏭</h1>
       <div className="flex flex-row gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0">
         <div className={styles.clientListContainer}>
-          <h1> Settings </h1>
+          <h3>Settings</h3>
+          <h3 className={styles.clientListHeader}>Execution clients:</h3>
           <ClientButtonList
             clientsList={[Client.GETH, Client.ERIGON, Client.BESU]}
             clientsLayer={'execution'}
@@ -27,6 +28,7 @@ export default function Home() {
               setSelectedExecution(newValue);
             }}
           />
+          <h3 className={styles.clientListHeader}>Consensus clients:</h3>
           <ClientButtonList
             clientsList={[Client.PRYSM, Client.LIGHTHOUSE, Client.TEKU]}
             clientsLayer={'consensus'}

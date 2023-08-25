@@ -25,6 +25,7 @@ const ClientButton: React.FC<Props> = ({
         onChange={() => {
           onChange(client);
         }}
+        className={styles.radioButton}
       />
       {`  ${client}`}
     </div>
