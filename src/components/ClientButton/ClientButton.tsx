@@ -17,18 +17,20 @@ const ClientButton: React.FC<Props> = ({
   onChange,
 }) => {
   return (
-    <div className={styles.clientButton}>
-      <input
-        type="radio"
-        name={selectedLayer}
-        checked={selectedClient === client}
-        onChange={() => {
-          onChange(client);
-        }}
-        className={styles.radioButton}
-      />
-      {`  ${client}`}
-    </div>
+    <label>
+      <div className={styles.clientButton}>
+        <input
+          type="radio"
+          name={selectedLayer}
+          checked={selectedClient === client}
+          onChange={() => {
+            onChange(client);
+          }}
+          className={styles.radioButton}
+        />
+        {client}
+      </div>
+    </label>
   );
 };
 
