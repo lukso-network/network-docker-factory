@@ -28,7 +28,7 @@ const ClientButton: React.FC<Props> = ({
           }}
           className={styles.radioButton}
         />
-        {`  ${client}`}
+        {client}
       </div>
     </label>
   );
