@@ -14,9 +14,11 @@
   background-color: #eff1f3;
   border: 1px solid lightgrey;
   border-radius: 5px;
+  display: flex;
+  flex-direction: column;
 }
 
-.clientListHeader {
+.dividingSectionHeader {
   font-family: sans-serif;
   font-size: small;
   font-variant: small-caps;
@@ -25,4 +27,11 @@
   padding-top: 1rem;
   border-top-width: 1px;
   border-color: lightgrey;
+}
+
+.nonDividingSectionHeader {
+  font-family: sans-serif;
+  font-size: small;
+  font-variant: small-caps;
+  color: #818998;
 }
