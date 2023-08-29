@@ -1,3 +1,10 @@
+// NOTE: those are MAINNET bootnodes
+const executionBootnodes =
+  'enode://c2bb19ce658cfdf1fecb45da599ee6c7bf36e5292efb3fb61303a0b2cd07f96c20ac9b376a464d687ac456675a2e4a44aec39a0509bcb4b6d8221eedec25aca2@34.147.73.193:30303,enode://276f14e4049840a0f5aa5e568b772ab6639251149a52ba244647277175b83f47b135f3b3d8d846cf81a8e681684e37e9fc10ec205a9841d3ae219aa08aa9717b@34.32.192.211:30303';
+
+const consensusBootnodes =
+  'enr:-MK4QJ-Bt9HATy4GQawPbDDTArtnt_phuWiVVoWKhS7-DSNjVzmGKBI9xKzpyRtpeCWd3qA9737FTdkKGDgtHfF4N-6GAYlzJCVRh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCKTScGJc2VjcDI1NmsxoQJNpNUERqKhA8eDDC4tovG3a59NXVOW16JDFAWXoFFTEYhzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A,enr:-MK4QHcS3JeTtVjOuJyVXvO1E6XJWqiwmhLfodel6vARPI8ve_2q9vVn8LpIL964qBId7zGpSVKw6oOPAaRm2H7ywYiGAYmHDeBbh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCIgwNOJc2VjcDI1NmsxoQNGVC8JPcsqsZPoohLP1ujAYpBfS0dBwiz4LeoUQ-k5OohzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A';
+
 const gethTemplate: string = `
   init-geth:
     image: ethereum/client-go:latest
@@ -33,9 +40,9 @@ const gethTemplate: string = `
       --ipcdisable
       --authrpc.jwtsecret /configs/jwt.hex
       --datadir=/execution_data
-      --bootnodes $EXECUTION_BOOTSTRAP_NODE_1
+      --bootnodes ${executionBootnodes}
       --networkid 42
-      --verbosity $GETH_VERBOSITY
+      --verbosity 3
       --metrics
       --metrics.addr "0.0.0.0"
       --miner.gaslimit 42000000
@@ -83,7 +90,7 @@ const erigonTemplate: string = `
       --authrpc.addr="0.0.0.0"
       --authrpc.port=8551
       --authrpc.vhosts="*"
-      --bootnodes="$EXECUTION_BOOTSTRAP_NODE_1,$EXECUTION_BOOTSTRAP_NODE_2"
+      --bootnodes="${executionBootnodes}"
       --metrics
       --metrics.addr="0.0.0.0"
     network_mode: host
@@ -113,7 +120,7 @@ const besuTemplate: string = `
       --rpc-http-host="0.0.0.0"
       --rpc-http-apis="ETH,NET"
       --rpc-http-cors-origins="*"
-      --bootnodes="$EXECUTION_BOOTSTRAP_NODE_1,$EXECUTION_BOOTSTRAP_NODE_2"
+      --bootnodes="${executionBootnodes}"
       --metrics-enabled
       --metrics-host="0.0.0.0"
     network_mode: host
@@ -137,7 +144,7 @@ const prysmTemplate: string = `
       --genesis-state=/configs/genesis.ssz
       --chain-config-file=/configs/config.yaml
       --datadir=/consensus_data
-      --bootstrap-node $PRYSM_BOOTSTRAP_NODE
+      --bootstrap-node ${consensusBootnodes}
       --execution-endpoint=http://localhost:8551
       --jwt-secret=/configs/jwt.hex
       --suggested-fee-recipient 0x0000000000000000000000000000000000000000
@@ -145,7 +152,7 @@ const prysmTemplate: string = `
       --monitoring-host 0.0.0.0
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
-      --verbosity $PRYSM_VERBOSITY
+      --verbosity info
       --p2p-max-peers 250
       --subscribe-all-subnets
       --minimum-peers-per-subnet 0
@@ -189,7 +196,7 @@ const lighthouseTemplate: string = `
       - --metrics-allow-origin=*
       - --metrics-port=5054
       - --suggested-fee-recipient=0x0000000000000000000000000000000000000000
-      - --boot-nodes=$CONSENSUS_BOOT_NODES
+      - --boot-nodes=${consensusBootnodes}
       - --slots-per-restore-point=32
     network_mode: host`;
 
@@ -207,7 +214,7 @@ const tekuTemplate: string = `
       --initial-state /configs/genesis.ssz
       --network /configs/config.yaml
       --data-path /consensus_data
-      --p2p-discovery-bootnodes $CONSENSUS_BOOTSTRAP_NODE_1
+      --p2p-discovery-bootnodes ${consensusBootnodes}
       --ee-endpoint http://localhost:8551
       --ee-jwt-secret-file /configs/jwt.hex
       --validators-proposer-default-fee-recipient 0x0000000000000000000000000000000000000000
@@ -331,7 +338,7 @@ const tekuValidatorTemplate: string = `
       --initial-state /configs/genesis.ssz
       --network /configs/config.yaml
       --data-path /consensus_data
-      --p2p-discovery-bootnodes $CONSENSUS_BOOTSTRAP_NODE_1
+      --p2p-discovery-bootnodes ${consensusBootnodes}
       --ee-endpoint http://localhost:8551
       --ee-jwt-secret-file /configs/jwt.hex
       --validators-proposer-default-fee-recipient 0x0000000000000000000000000000000000000000
