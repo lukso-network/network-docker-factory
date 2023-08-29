@@ -47,8 +47,7 @@ export default function Home() {
               setIsValidator(newValue);
             }}
           />
-          <SettingsTextSubmit name={'Ethstats secret'} />
-          <SettingsTextSubmit name={'Config directory'} />
+          <SettingsTextSubmit name={'Placeholder setting'} />
         </div>
         <ServiceBox
           executionClient={selectedExecution}

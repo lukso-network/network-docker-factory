@@ -233,9 +233,9 @@ const prysmValidatorTemplate: string = `
     image: prysmaticlabs/prysm-validator:latest
     container_name: prysm_validator_import
     volumes:
-      - $KEYSTORES_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $TMP_VOLUME:/tmp/secrets
+      - ./keystore:/keystore
+      - ./data/validator:/validator_data
+      - ./tmp/secrets:/tmp/secrets
     command: >
       accounts import
       --accept-terms-of-use
@@ -253,10 +253,10 @@ const prysmValidatorTemplate: string = `
       prysm_validator_import:
         condition: service_completed_successfully
     volumes:
-      - $KEYSTORES_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - ./keystore:/keystore
+      - ./data/validator:/validator_data
       - ./configs:/configs
-      - $TMP_VOLUME:/tmp/secrets
+      - ./tmp/secrets:/tmp/secrets
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -281,9 +281,9 @@ const lighthouseValidatorTemplate: string = `
     image: sigp/lighthouse:latest
     container_name: lighthouse-validator-import
     volumes:
-      - $KEYSTORE_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $TMP_VOLUME:/tmp/secrets
+      - ./keystore:/keystore
+      - ./data/validator:/validator_data
+      - ./tmp/secrets:/tmp/secrets
     command: >
       lighthouse am validator import
       --datadir=/validator_data
@@ -300,7 +300,7 @@ const lighthouseValidatorTemplate: string = `
       lighthouse-validator-import:
         condition: service_completed_successfully
     volumes:
-      - $VALIDATOR_DATA_VOLUME:/validator_data
+      - ./data/validator:/validator_data
       - ./configs:/configs
     restart: unless-stopped
     stop_signal: SIGINT
