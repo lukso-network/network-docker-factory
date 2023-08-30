@@ -8,12 +8,13 @@ import ServiceBox from '@/components/ServiceBox';
 import SettingsTextSubmit from '../components/SettingsTextSubmit';
 import { Client } from '@/docker/services';
 import styles from './styles.module.scss';
+import { Setting, defaultSettings } from '@/types/settings';
 
 export default function Home() {
   const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
   const [selectedConsensus, setSelectedConsensus] = useState(Client.NONE);
   const [isValidator, setIsValidator] = useState(false);
-  // const [ethstatsSecret, setEthstatsSecret] = useState('');
+  const [settings, setSettings] = useState(defaultSettings);
 
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
@@ -47,7 +48,22 @@ export default function Home() {
               setIsValidator(newValue);
             }}
           />
-          <SettingsTextSubmit name={'Placeholder setting'} />
+          <SettingsTextSubmit
+            name={Setting.KeystorePath}
+            allSettings={settings}
+            setSetting={(allSettings, settingName, newValue) => {
+              allSettings[settingName] = newValue;
+              setSettings(allSettings);
+            }}
+          />
+          <SettingsTextSubmit
+            name={Setting.ExternalIP}
+            allSettings={settings}
+            setSetting={(allSettings, settingName, newValue) => {
+              allSettings[settingName] = newValue;
+              setSettings(allSettings);
+            }}
+          />
         </div>
         <ServiceBox
           executionClient={selectedExecution}
