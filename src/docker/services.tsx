@@ -1,3 +1,5 @@
+import { Setting, settings } from '@/types/settings';
+
 // NOTE: those are MAINNET bootnodes
 const executionBootnodes =
   'enode://c2bb19ce658cfdf1fecb45da599ee6c7bf36e5292efb3fb61303a0b2cd07f96c20ac9b376a464d687ac456675a2e4a44aec39a0509bcb4b6d8221eedec25aca2@34.147.73.193:30303,enode://276f14e4049840a0f5aa5e568b772ab6639251149a52ba244647277175b83f47b135f3b3d8d846cf81a8e681684e37e9fc10ec205a9841d3ae219aa08aa9717b@34.32.192.211:30303';
@@ -5,7 +7,14 @@ const executionBootnodes =
 const consensusBootnodes =
   'enr:-MK4QJ-Bt9HATy4GQawPbDDTArtnt_phuWiVVoWKhS7-DSNjVzmGKBI9xKzpyRtpeCWd3qA9737FTdkKGDgtHfF4N-6GAYlzJCVRh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCKTScGJc2VjcDI1NmsxoQJNpNUERqKhA8eDDC4tovG3a59NXVOW16JDFAWXoFFTEYhzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A,enr:-MK4QHcS3JeTtVjOuJyVXvO1E6XJWqiwmhLfodel6vARPI8ve_2q9vVn8LpIL964qBId7zGpSVKw6oOPAaRm2H7ywYiGAYmHDeBbh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCIgwNOJc2VjcDI1NmsxoQNGVC8JPcsqsZPoohLP1ujAYpBfS0dBwiz4LeoUQ-k5OohzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A';
 
-const gethTemplate: string = `
+type templateFunc = (s: settings) => string;
+
+const noneTemplate = (_: settings): string => {
+  return '';
+};
+
+const gethTemplate = (s: settings): string => {
+  return `
   init-geth:
     image: ethereum/client-go:latest
     container_name: geth-init
@@ -53,8 +62,10 @@ const gethTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const erigonTemplate: string = `
+const erigonTemplate = (s: settings): string => {
+  return `
   init-erigon:
     image: thorax/erigon:latest
     container_name: init-erigon
@@ -98,8 +109,10 @@ const erigonTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const besuTemplate: string = `
+const besuTemplate = (s: settings): string => {
+  return `
   besu:
     image: hyperledger/besu:latest
     container_name: besu
@@ -128,8 +141,10 @@ const besuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const prysmTemplate: string = `
+const prysmTemplate = (s: settings): string => {
+  return `
   prysm_beacon:
     image: prysmaticlabs/prysm-beacon-chain:latest
     container_name: prysm_beacon
@@ -165,8 +180,10 @@ const prysmTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const lighthouseTemplate: string = `
+const lighthouseTemplate = (s: settings): string => {
+  return `
   lighthouse:
     image: sigp/lighthouse:latest
     container_name: lighthouse
@@ -199,8 +216,10 @@ const lighthouseTemplate: string = `
       - --boot-nodes=${consensusBootnodes}
       - --slots-per-restore-point=32
     network_mode: host`;
+};
 
-const tekuTemplate: string = `
+const tekuTemplate = (s: settings): string => {
+  return `
   teku:
     image: consensys/teku:latest
     container_name: teku
@@ -234,13 +253,14 @@ const tekuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
-
-const prysmValidatorTemplate: string = `
+};
+const prysmValidatorTemplate = (s: settings): string => {
+  return `
   prysm_validator_import:
     image: prysmaticlabs/prysm-validator:latest
     container_name: prysm_validator_import
     volumes:
-      - ./keystore:/keystore
+      - ${s[Setting.KeystorePath]}:/keystore
       - ./data/validator:/validator_data
       - ./tmp/secrets:/tmp/secrets
     command: >
@@ -260,7 +280,7 @@ const prysmValidatorTemplate: string = `
       prysm_validator_import:
         condition: service_completed_successfully
     volumes:
-      - ./keystore:/keystore
+      - ${s[Setting.KeystorePath]}:/keystore
       - ./data/validator:/validator_data
       - ./configs:/configs
       - ./tmp/secrets:/tmp/secrets
@@ -282,13 +302,14 @@ const prysmValidatorTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
-
-const lighthouseValidatorTemplate: string = `
+};
+const lighthouseValidatorTemplate = (s: settings): string => {
+  return `
   lighthouse-validator-import:
     image: sigp/lighthouse:latest
     container_name: lighthouse-validator-import
     volumes:
-      - ./keystore:/keystore
+      - ${s[Setting.KeystorePath]}:/keystore
       - ./data/validator:/validator_data
       - ./tmp/secrets:/tmp/secrets
     command: >
@@ -323,8 +344,10 @@ const lighthouseValidatorTemplate: string = `
       --metrics
       --metrics-port=5057
     network_mode: host`;
+};
 
-const tekuValidatorTemplate: string = `
+const tekuValidatorTemplate = (s: settings): string => {
+  return `
   teku:
     image: consensys/teku:latest
     container_name: teku
@@ -358,6 +381,7 @@ const tekuValidatorTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`; // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
+};
 
 export enum Client {
   NONE = 'None',
@@ -369,8 +393,8 @@ export enum Client {
   TEKU = 'Teku',
 }
 
-export const clientServices = {
-  [Client.NONE]: '',
+export const clientServices: Record<Client, templateFunc> = {
+  [Client.NONE]: noneTemplate,
   [Client.GETH]: gethTemplate,
   [Client.ERIGON]: erigonTemplate,
   [Client.BESU]: besuTemplate,
@@ -379,11 +403,11 @@ export const clientServices = {
   [Client.TEKU]: tekuTemplate,
 };
 
-export const validatorServices = {
-  [Client.NONE]: '',
-  [Client.GETH]: '',
-  [Client.ERIGON]: '',
-  [Client.BESU]: '',
+export const validatorServices: Record<Client, templateFunc> = {
+  [Client.NONE]: noneTemplate,
+  [Client.GETH]: noneTemplate,
+  [Client.ERIGON]: noneTemplate,
+  [Client.BESU]: noneTemplate,
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,

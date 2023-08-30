@@ -14,7 +14,7 @@ export default function Home() {
   const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
   const [selectedConsensus, setSelectedConsensus] = useState(Client.NONE);
   const [isValidator, setIsValidator] = useState(false);
-  const [settings, setSettings] = useState(defaultSettings);
+  const [allSettings, setAllSettings] = useState(defaultSettings);
 
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
@@ -50,18 +50,18 @@ export default function Home() {
           />
           <SettingsTextSubmit
             name={Setting.KeystorePath}
-            allSettings={settings}
+            allSettings={allSettings}
             setSetting={(allSettings, settingName, newValue) => {
               allSettings[settingName] = newValue;
-              setSettings(allSettings);
+              setAllSettings(allSettings);
             }}
           />
           <SettingsTextSubmit
             name={Setting.ExternalIP}
-            allSettings={settings}
+            allSettings={allSettings}
             setSetting={(allSettings, settingName, newValue) => {
               allSettings[settingName] = newValue;
-              setSettings(allSettings);
+              setAllSettings(allSettings);
             }}
           />
         </div>
@@ -69,6 +69,7 @@ export default function Home() {
           executionClient={selectedExecution}
           consensusClient={selectedConsensus}
           isValidator={isValidator}
+          settings={allSettings}
         />
       </div>
     </main>
