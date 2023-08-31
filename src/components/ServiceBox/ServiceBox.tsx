@@ -4,13 +4,13 @@ import { atomOneDark } from 'react-syntax-highlighter/dist/cjs/styles/hljs';
 
 import styles from './ServiceBox.module.scss';
 import { Client, clientServices, validatorServices } from '@/docker/services';
-import { settings } from '@/types/settings';
+import { Settings } from '@/types/settings';
 
 interface Props {
   executionClient: Client;
   consensusClient: Client;
   isValidator: boolean;
-  settings: settings;
+  settings: Settings;
 }
 
 const ServiceBox: React.FC<Props> = ({
@@ -24,7 +24,6 @@ const ServiceBox: React.FC<Props> = ({
     validatorService = validatorServices[consensusClient](settings);
   }
 
-  // TODO: figure out a way to dynamically render settings
   const template = `version: 3.8
 services:
 ${clientServices[executionClient](settings)}

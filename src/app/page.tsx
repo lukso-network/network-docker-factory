@@ -1,20 +1,32 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useReducer, useState } from 'react';
 
 import ClientButtonList from '@/components/ClientButtonList';
 import ValidatorButton from '@/components/ValidatorButton';
 import ServiceBox from '@/components/ServiceBox';
-import SettingsTextSubmit from '../components/SettingsTextSubmit';
+import SettingsText from '../components/SettingsText';
 import { Client } from '@/docker/services';
 import styles from './styles.module.scss';
-import { Setting, defaultSettings } from '@/types/settings';
+import { Setting, defaultSettings, Settings } from '@/types/settings';
+
+function reducer(state: Settings, action: { key: Setting; value: string }) {
+  let val = action.value;
+  if (val === '') {
+    val = defaultSettings[action.key];
+  }
+
+  return {
+    ...state,
+    [action.key]: val,
+  };
+}
 
 export default function Home() {
   const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
   const [selectedConsensus, setSelectedConsensus] = useState(Client.NONE);
   const [isValidator, setIsValidator] = useState(false);
-  const [allSettings, setAllSettings] = useState(defaultSettings);
+  const [allSettings, dispatchSettings] = useReducer(reducer, defaultSettings);
 
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
@@ -41,28 +53,45 @@ export default function Home() {
               setSelectedConsensus(newValue);
             }}
           />
-          <h3 className={styles.dividingSectionHeader}>Settings</h3>
+          <h3 className={styles.dividingSectionHeader}>General settings</h3>
           <ValidatorButton
             isValidator={isValidator}
             setValidator={(newValue) => {
               setIsValidator(newValue);
             }}
           />
-          <SettingsTextSubmit
-            name={Setting.KeystorePath}
-            allSettings={allSettings}
-            setSetting={(allSettings, settingName, newValue) => {
-              allSettings[settingName] = newValue;
-              setAllSettings(allSettings);
-            }}
+          <SettingsText
+            name={Setting.FeeRecipientAddress}
+            setSetting={dispatchSettings}
           />
-          <SettingsTextSubmit
+          <SettingsText
             name={Setting.ExternalIP}
-            allSettings={allSettings}
-            setSetting={(allSettings, settingName, newValue) => {
-              allSettings[settingName] = newValue;
-              setAllSettings(allSettings);
-            }}
+            setSetting={dispatchSettings}
+          />
+          <h3 className={styles.dividingSectionHeader}>Paths</h3>
+          <SettingsText
+            name={Setting.KeystorePath}
+            setSetting={dispatchSettings}
+          />
+          <SettingsText
+            name={Setting.ConfigsPath}
+            setSetting={dispatchSettings}
+          />
+          <SettingsText
+            name={Setting.SecretsPath}
+            setSetting={dispatchSettings}
+          />
+          <SettingsText
+            name={Setting.ExecutionDatadirPath}
+            setSetting={dispatchSettings}
+          />
+          <SettingsText
+            name={Setting.ConsensusDatadirPath}
+            setSetting={dispatchSettings}
+          />
+          <SettingsText
+            name={Setting.ValidatorDatadirPath}
+            setSetting={dispatchSettings}
           />
         </div>
         <ServiceBox
