@@ -1,6 +1,6 @@
 import React from 'react';
 
-import styles from './ValidatorButton.module.scss'
+import styles from './ValidatorButton.module.scss';
 
 interface Props {
   isValidator: boolean;
