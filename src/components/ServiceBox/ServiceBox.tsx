@@ -35,6 +35,7 @@ ${validatorService}`;
       language="yaml"
       style={atomOneDark}
       className={styles.dockerComposeContainer}
+      wrapLongLines
     >
       {template}
     </SyntaxHighlighter>

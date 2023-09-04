@@ -31,6 +31,16 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
       <h1 className={styles.dockerHeader}>LUKSO Docker factory 🚢🏭</h1>
+      <p className="mt-12">
+        Note: this wizard is still WIP. For more information, please check the{' '}
+        <a
+          className="text-blue-600 hover:underline"
+          href="https://docs.lukso.tech/networks/mainnet/running-a-node"
+        >
+          LUKSO Docs
+        </a>
+        .
+      </p>
       <div className="flex flex-row gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0">
         <div className={styles.clientListContainer}>
           <h3 className={styles.nonDividingSectionHeader}>
