@@ -1,12 +1,12 @@
-import "./globals.css";
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import './globals.css';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
 
-const inter = Inter({ subsets: ["latin"] });
+const inter = Inter({ subsets: ['latin'] });
 
 export const metadata: Metadata = {
-  title: "LUKSO Docker factory",
-  description: "Generate docker-compose files tu run LUKSO",
+  title: 'LUKSO Docker factory',
+  description: 'Generate docker-compose files tu run LUKSO',
 };
 
 export default function RootLayout({
