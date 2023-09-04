@@ -1,21 +1,38 @@
-const gethTemplate: string = `
+import { Setting, Settings } from '@/types/settings';
+
+// NOTE: those are MAINNET bootnodes
+const executionBootnodes =
+  'enode://c2bb19ce658cfdf1fecb45da599ee6c7bf36e5292efb3fb61303a0b2cd07f96c20ac9b376a464d687ac456675a2e4a44aec39a0509bcb4b6d8221eedec25aca2@34.147.73.193:30303,enode://276f14e4049840a0f5aa5e568b772ab6639251149a52ba244647277175b83f47b135f3b3d8d846cf81a8e681684e37e9fc10ec205a9841d3ae219aa08aa9717b@34.32.192.211:30303';
+
+const consensusBootnodes =
+  'enr:-MK4QJ-Bt9HATy4GQawPbDDTArtnt_phuWiVVoWKhS7-DSNjVzmGKBI9xKzpyRtpeCWd3qA9737FTdkKGDgtHfF4N-6GAYlzJCVRh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCKTScGJc2VjcDI1NmsxoQJNpNUERqKhA8eDDC4tovG3a59NXVOW16JDFAWXoFFTEYhzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A,enr:-MK4QHcS3JeTtVjOuJyVXvO1E6XJWqiwmhLfodel6vARPI8ve_2q9vVn8LpIL964qBId7zGpSVKw6oOPAaRm2H7ywYiGAYmHDeBbh2F0dG5ldHOIAAAAAAAAAACEZXRoMpA2ulfbQgAABP__________gmlkgnY0gmlwhCIgwNOJc2VjcDI1NmsxoQNGVC8JPcsqsZPoohLP1ujAYpBfS0dBwiz4LeoUQ-k5OohzeW5jbmV0cwCDdGNwgjLIg3VkcIIu4A';
+
+type templateFunc = (s: Settings) => string;
+
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+const noneTemplate = (_: Settings): string => {
+  return '';
+};
+
+const gethTemplate = (s: Settings): string => {
+  return `
   init-geth:
-    image: ethereum/client-go:$GETH_VERSION
+    image: ethereum/client-go:latest
     container_name: geth-init
     volumes:
-      - $EXECUTION_DATA_VOLUME:/execution_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
     command: >
       --datadir=/execution_data init /configs/genesis.json
 
   geth:
-    image: ethereum/client-go:$GETH_VERSION
+    image: ethereum/client-go:latest
     container_name: geth
     depends_on:
       - init-geth
     volumes:
-      - $EXECUTION_DATA_VOLUME:/execution_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -33,49 +50,51 @@ const gethTemplate: string = `
       --ipcdisable
       --authrpc.jwtsecret /configs/jwt.hex
       --datadir=/execution_data
-      --bootnodes $EXECUTION_BOOTSTRAP_NODE_1
-      --networkid $LUKSO_MAINNET_NETWORK_ID
-      --verbosity $GETH_VERBOSITY
+      --bootnodes ${executionBootnodes}
+      --networkid 42
+      --verbosity 3
       --metrics
       --metrics.addr "0.0.0.0"
       --miner.gaslimit 42000000
       --miner.gasprice 4200000000
-      --nat extip:$EXTERNAL_IP
+      --nat extip:${s[Setting.ExternalIP]}
     network_mode: host
     logging:
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const erigonTemplate: string = `
+const erigonTemplate = (s: Settings): string => {
+  return `
   init-erigon:
-    image: thorax/erigon:$ERIGON_VERSION
+    image: thorax/erigon:latest
     container_name: init-erigon
     volumes:
-      - $EXECUTION_DATA_VOLUME:/execution_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
     command: >
       --datadir=/execution_data init /configs/genesis.json
 
   erigon:
-    image: thorax/erigon:$ERIGON_VERSION
+    image: thorax/erigon:latest
     container_name: erigon
     depends_on:
       - init-erigon
     volumes:
-      - $EXECUTION_DATA_VOLUME:/execution_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
     command: >
       --datadir=/execution_data
-      --networkid=$LUKSO_MAINNET_NETWORK_ID
+      --networkid=42
       --externalcl
       --miner.gaslimit=42000000
       --authrpc.jwtsecret=/configs/jwt.hex
       --snapshots=0
-      --nat="extip:$EXTERNAL_IP"
+      --nat="extip:${s[Setting.ExternalIP]}"
       --http
       --http.addr="0.0.0.0"
       --http.api="erigon,engine"
@@ -83,7 +102,7 @@ const erigonTemplate: string = `
       --authrpc.addr="0.0.0.0"
       --authrpc.port=8551
       --authrpc.vhosts="*"
-      --bootnodes="$EXECUTION_BOOTSTRAP_NODE_1,$EXECUTION_BOOTSTRAP_NODE_2"
+      --bootnodes="${executionBootnodes}"
       --metrics
       --metrics.addr="0.0.0.0"
     network_mode: host
@@ -91,29 +110,31 @@ const erigonTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const besuTemplate: string = `
+const besuTemplate = (s: Settings): string => {
+  return `
   besu:
-    image: hyperledger/besu:$BESU_VERSION
+    image: hyperledger/besu:latest
     container_name: besu
     volumes:
-      - $EXECUTION_DATA_VOLUME:/execution_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
     command: >
       --data-path=/execution_data
       --genesis-file=/configs/genesis.json
-      --network-id=$LUKSO_MAINNET_NETWORK_ID
+      --network-id=42
       --engine-jwt-secret=/configs/jwt.hex
       --nat-method=DOCKER
-      --p2p-host="$EXTERNAL_IP"
+      --p2p-host="${s[Setting.ExternalIP]}"
       --rpc-http-enabled
       --rpc-http-host="0.0.0.0"
       --rpc-http-apis="ETH,NET"
       --rpc-http-cors-origins="*"
-      --bootnodes="$EXECUTION_BOOTSTRAP_NODE_1,$EXECUTION_BOOTSTRAP_NODE_2"
+      --bootnodes="${executionBootnodes}"
       --metrics-enabled
       --metrics-host="0.0.0.0"
     network_mode: host
@@ -121,14 +142,16 @@ const besuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const prysmTemplate: string = `
+const prysmTemplate = (s: Settings): string => {
+  return `
   prysm_beacon:
-    image: prysmaticlabs/prysm-beacon-chain:$PRYSM_BEACON_VERSION
+    image: prysmaticlabs/prysm-beacon-chain:latest
     container_name: prysm_beacon
     volumes:
-      - $CONSENSUS_DATA_VOLUME:/consensus_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -137,36 +160,38 @@ const prysmTemplate: string = `
       --genesis-state=/configs/genesis.ssz
       --chain-config-file=/configs/config.yaml
       --datadir=/consensus_data
-      --bootstrap-node $PRYSM_BOOTSTRAP_NODE
+      --bootstrap-node ${consensusBootnodes}
       --execution-endpoint=http://localhost:8551
       --jwt-secret=/configs/jwt.hex
-      --suggested-fee-recipient $FEE_RECIPIENT
+      --suggested-fee-recipient ${s[Setting.FeeRecipientAddress]}
       --min-sync-peers=0
       --monitoring-host 0.0.0.0
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
-      --verbosity $PRYSM_VERBOSITY
+      --verbosity info
       --p2p-max-peers 250
       --subscribe-all-subnets
       --minimum-peers-per-subnet 0
       --contract-deployment-block 0
       --block-batch-limit 512
       --block-batch-limit-burst-factor 10
-      --p2p-host-ip $EXTERNAL_IP
+      --p2p-host-ip ${s[Setting.ExternalIP]}
     network_mode: host
     logging:
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const lighthouseTemplate: string = `
+const lighthouseTemplate = (s: Settings): string => {
+  return `
   lighthouse:
-    image: sigp/lighthouse:$LIGHTHOUSE_VERSION
+    image: sigp/lighthouse:latest
     container_name: lighthouse
     restart: unless-stopped
     volumes:
-      - $CONSENSUS_DATA_VOLUME:/consensus_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
     command:
       - lighthouse
       - --testnet-dir=/configs/shared
@@ -181,25 +206,27 @@ const lighthouseTemplate: string = `
       - --enr-tcp-port=9000
       - --discovery-port=9000
       - --enable-private-discovery
-      - --enr-address=$EXTERNAL_IP
+      - --enr-address=${s[Setting.ExternalIP]}
       - --execution-jwt=/configs/jwt.hex
       - --execution-endpoint=http://localhost:8551
       - --metrics
       - --metrics-address=0.0.0.0
       - --metrics-allow-origin=*
       - --metrics-port=5054
-      - --suggested-fee-recipient=$FEE_RECIPIENT
-      - --boot-nodes=$CONSENSUS_BOOT_NODES
+      - --suggested-fee-recipient=${s[Setting.FeeRecipientAddress]}
+      - --boot-nodes=${consensusBootnodes}
       - --slots-per-restore-point=32
     network_mode: host`;
+};
 
-const tekuTemplate: string = `
+const tekuTemplate = (s: Settings): string => {
+  return `
   teku:
-    image: consensys/teku:$TEKU_VERSION
+    image: consensys/teku:latest
     container_name: teku
     volumes:
-      - $CONSENSUS_DATA_VOLUME:/consensus_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -207,10 +234,12 @@ const tekuTemplate: string = `
       --initial-state /configs/genesis.ssz
       --network /configs/config.yaml
       --data-path /consensus_data
-      --p2p-discovery-bootnodes $CONSENSUS_BOOTSTRAP_NODE_1
+      --p2p-discovery-bootnodes ${consensusBootnodes}
       --ee-endpoint http://localhost:8551
       --ee-jwt-secret-file /configs/jwt.hex
-      --validators-proposer-default-fee-recipient $FEE_RECIPIENT
+      --validators-proposer-default-fee-recipient ${
+        s[Setting.FeeRecipientAddress]
+      }
       --p2p-interface 0.0.0.0
       --p2p-port 9000
       --p2p-peer-lower-bound 0
@@ -227,15 +256,17 @@ const tekuTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const prysmValidatorTemplate: string = `
+const prysmValidatorTemplate = (s: Settings): string => {
+  return `
   prysm_validator_import:
-    image: prysmaticlabs/prysm-validator:v4.0.3
+    image: prysmaticlabs/prysm-validator:latest
     container_name: prysm_validator_import
     volumes:
-      - $KEYSTORES_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $TMP_VOLUME:/tmp/secrets
+      - ${s[Setting.KeystorePath]}:/keystore
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+      - ${s[Setting.SecretsPath]}:/tmp/secrets
     command: >
       accounts import
       --accept-terms-of-use
@@ -245,7 +276,7 @@ const prysmValidatorTemplate: string = `
       --account-password-file=/tmp/secrets/password.txt
 
   prysm_validator:
-    image: prysmaticlabs/prysm-validator:v4.0.3
+    image: prysmaticlabs/prysm-validator:latest
     container_name: prysm_validator
     depends_on:
       prysm_beacon:
@@ -253,10 +284,10 @@ const prysmValidatorTemplate: string = `
       prysm_validator_import:
         condition: service_completed_successfully
     volumes:
-      - $KEYSTORES_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $CONFIGS_VOLUME:/configs
-      - $TMP_VOLUME:/tmp/secrets
+      - ${s[Setting.KeystorePath]}:/keystore
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+      - ${s[Setting.ConfigsPath]}:/configs
+      - ${s[Setting.SecretsPath]}:/tmp/secrets
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -269,21 +300,23 @@ const prysmValidatorTemplate: string = `
       --monitoring-host 0.0.0.0
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
-      --suggested-fee-recipient $FEE_RECIPIENT
+      --suggested-fee-recipient ${s[Setting.FeeRecipientAddress]}
     network_mode: host
     logging:
       driver: "local"
       options:
         max-size: "100m"`;
+};
 
-const lighthouseValidatorTemplate: string = `
+const lighthouseValidatorTemplate = (s: Settings): string => {
+  return `
   lighthouse-validator-import:
-    image: sigp/lighthouse:$LIGHTHOUSE_VERSION
+    image: sigp/lighthouse:latest
     container_name: lighthouse-validator-import
     volumes:
-      - $KEYSTORE_VOLUME:/keystore
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $TMP_VOLUME:/tmp/secrets
+      - ${s[Setting.KeystorePath]}:/keystore
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+      - ${s[Setting.SecretsPath]}:/tmp/secrets
     command: >
       lighthouse am validator import
       --datadir=/validator_data
@@ -292,7 +325,7 @@ const lighthouseValidatorTemplate: string = `
       --reuse-password
 
   lighthouse-validator:
-    image: sigp/lighthouse:$LIGHTHOUSE_VERSION
+    image: sigp/lighthouse:latest
     container_name: lighthouse-validator
     depends_on:
       lighthouse:
@@ -300,8 +333,8 @@ const lighthouseValidatorTemplate: string = `
       lighthouse-validator-import:
         condition: service_completed_successfully
     volumes:
-      - $VALIDATOR_DATA_VOLUME:/validator_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -316,14 +349,16 @@ const lighthouseValidatorTemplate: string = `
       --metrics
       --metrics-port=5057
     network_mode: host`;
+};
 
-const tekuValidatorTemplate: string = `
+const tekuValidatorTemplate = (s: Settings): string => {
+  return `
   teku:
-    image: consensys/teku:$TEKU_VERSION
+    image: consensys/teku:latest
     container_name: teku
     volumes:
-      - $CONSENSUS_DATA_VOLUME:/consensus_data
-      - $CONFIGS_VOLUME:/configs
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
@@ -331,10 +366,12 @@ const tekuValidatorTemplate: string = `
       --initial-state /configs/genesis.ssz
       --network /configs/config.yaml
       --data-path /consensus_data
-      --p2p-discovery-bootnodes $CONSENSUS_BOOTSTRAP_NODE_1
+      --p2p-discovery-bootnodes ${consensusBootnodes}
       --ee-endpoint http://localhost:8551
       --ee-jwt-secret-file /configs/jwt.hex
-      --validators-proposer-default-fee-recipient $FEE_RECIPIENT
+      --validators-proposer-default-fee-recipient ${
+        s[Setting.FeeRecipientAddress]
+      }
       --p2p-interface 0.0.0.0
       --p2p-port 9000
       --p2p-peer-lower-bound 0
@@ -351,6 +388,7 @@ const tekuValidatorTemplate: string = `
       driver: "local"
       options:
         max-size: "100m"`; // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
+};
 
 export enum Client {
   NONE = 'None',
@@ -362,8 +400,8 @@ export enum Client {
   TEKU = 'Teku',
 }
 
-export const clientServices = {
-  [Client.NONE]: '',
+export const clientServices: Record<Client, templateFunc> = {
+  [Client.NONE]: noneTemplate,
   [Client.GETH]: gethTemplate,
   [Client.ERIGON]: erigonTemplate,
   [Client.BESU]: besuTemplate,
@@ -372,11 +410,11 @@ export const clientServices = {
   [Client.TEKU]: tekuTemplate,
 };
 
-export const validatorServices = {
-  [Client.NONE]: '',
-  [Client.GETH]: '',
-  [Client.ERIGON]: '',
-  [Client.BESU]: '',
+export const validatorServices: Record<Client, templateFunc> = {
+  [Client.NONE]: noneTemplate,
+  [Client.GETH]: noneTemplate,
+  [Client.ERIGON]: noneTemplate,
+  [Client.BESU]: noneTemplate,
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
