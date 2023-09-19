@@ -31,6 +31,13 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
       <h1 className={styles.dockerHeader}>LUKSO Docker factory 🚢🏭</h1>
+      <h2 className="font-sans text-2xl content-ce">
+        LUKSO Docker factory is a tool that is used to generate your own node
+        docker-compose files. <br />
+      </h2>
+      <h2 className="font-sans text-2xl pt-12">
+        Set up your node in a matter of seconds.
+      </h2>
       <p className="mt-12">
         Note: this wizard is still WIP. For more information, please check the{' '}
         <a
