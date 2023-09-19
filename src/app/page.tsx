@@ -23,8 +23,8 @@ function reducer(state: Settings, action: { key: Setting; value: string }) {
 }
 
 export default function Home() {
-  const [selectedExecution, setSelectedExecution] = useState(Client.NONE);
-  const [selectedConsensus, setSelectedConsensus] = useState(Client.NONE);
+  const [selectedExecution, setSelectedExecution] = useState(Client.ERIGON);
+  const [selectedConsensus, setSelectedConsensus] = useState(Client.LIGHTHOUSE);
   const [isValidator, setIsValidator] = useState(false);
   const [allSettings, dispatchSettings] = useReducer(reducer, defaultSettings);
 
@@ -41,7 +41,7 @@ export default function Home() {
         </a>
         .
       </p>
-      <div className="flex flex-row gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0">
+      <div className="flex flex-row gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0 w-full">
         <div className={styles.clientListContainer}>
           <h3 className={styles.nonDividingSectionHeader}>
             Execution clients:
