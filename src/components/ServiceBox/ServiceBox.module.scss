@@ -1,8 +1,9 @@
 .dockerComposeContainer {
   border-radius: 5px;
   border-width: 5px;
-  border-color: #282c34;
+  border-color: #f0ecf4;
   height: 100%;
-  width: 100%;
+  width: 600px;
   font-size: small;
+  align-self: flex-end;
 }

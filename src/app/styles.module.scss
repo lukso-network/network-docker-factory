@@ -1,3 +1,8 @@
+@keyframes fade-in {
+  0% { opacity: 0 }
+  100% { opacity: 1 }
+}
+
 .dockerHeader {
   font-size: xxx-large;
   font-family: sans-serif;
@@ -5,14 +10,35 @@
   padding: 2rem;
   margin: 4rem;
   border-radius: 2rem;
-  border-color: #eff1f3;
-  background-color: #eff1f3;
+  border-color: #f0ecf4;
+  background-color: #f0ecf4;
+  animation: fade-in 1s;
+}
+
+.descriptionHeader {
+  font-family: sans-serif;
+  font-size: x-large;
+  padding: 2rem;
+  animation: fade-in 1s;
+  text-align: center;
+}
+
+.scriptsContainer {
+  border-radius: 5px;
+  border-width: 5px;
+  width: 840px;
+  border-color: #f0ecf4;
+}
+
+.instructionsParagraph {
+  font-family: sans-serif;
+  font-size: large;
 }
 
 .clientListContainer {
   padding: 1rem;
   height: min-content;
-  background-color: #eff1f3;
+  background-color: #f0ecf4;
   border: 1px solid lightgrey;
   border-radius: 5px;
   display: flex;
