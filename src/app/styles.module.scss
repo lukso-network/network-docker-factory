@@ -1,3 +1,5 @@
+@use '../styles/colors';
+
 @keyframes fade-in {
   0% {
     opacity: 0
@@ -14,8 +16,8 @@
   padding: 2rem;
   margin: 4rem;
   border-radius: 2rem;
-  border-color: #f0ecf4;
-  background-color: #f0ecf4;
+  border-color: colors.$lily;
+  background-color: colors.$lily;
   animation: fade-in 1s;
 }
 
@@ -35,7 +37,7 @@
   border-radius: 5px;
   border-width: 5px;
   width: 840px;
-  border-color: #f0ecf4;
+  border-color: colors.$lily;
 }
 
 .instructionsParagraph {
@@ -47,7 +49,7 @@
 .clientListContainer {
   padding: 1rem;
   height: min-content;
-  background-color: #f0ecf4;
+  background-color: colors.$lily;
   border: 1px solid lightgrey;
   border-radius: 5px;
   display: flex;
