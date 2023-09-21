@@ -11,6 +11,7 @@ import styles from './styles.module.scss';
 import { Setting, defaultSettings, Settings } from '@/types/settings';
 import SyntaxHighlighter from 'react-syntax-highlighter';
 import { atelierCaveLight } from 'react-syntax-highlighter/dist/cjs/styles/hljs';
+import GetStartedButton from '@/components/GetStartedButton';
 
 function reducer(state: Settings, action: { key: Setting; value: string }) {
   let val = action.value;
@@ -38,6 +39,7 @@ export default function Home() {
         docker-compose.yaml files. <br />
         Set up your node in a matter of seconds.
       </p>
+      <GetStartedButton />
       <p className="mt-12">
         Note: this wizard is still WIP. For more information, please check the{' '}
         <a
@@ -49,7 +51,7 @@ export default function Home() {
         .
       </p>
       <div className="flex flex-col items-center gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0 w-full">
-        <p className={styles.descriptionHeaderAnimated}>
+        <p className={styles.descriptionHeaderAnimated} id="instructions">
           To start your node using LUKSO Docker Factory:
         </p>
         <ol className={styles.instructionsParagraph}>

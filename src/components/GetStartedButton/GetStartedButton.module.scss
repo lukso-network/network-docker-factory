@@ -1,0 +1,33 @@
+@use '../../styles/colors';
+
+@keyframes fade-in {
+  0% { opacity : 0 }
+  50% { opacity : 0 }
+  100% { opacity : 1 }
+}
+
+@keyframes change-color {
+
+}
+
+.getStartedButton {
+  font-size: xx-large;
+  font-family: sans-serif;
+  font-weight: 600;
+  padding: 1.0em;
+  margin: 6rem;
+  border-width: 1rem;
+  border-color: colors.$lukso-pink;
+  border-radius: 0.5rem;
+  color: white;
+  background-color: colors.$lukso-pink;
+  animation: fade-in;
+  animation-duration: 2s;
+  transition: 0.25s
+}
+
+.getStartedButton:hover {
+  border-color: white;
+  color: colors.$lukso-pink;
+  background-color: white;
+}
