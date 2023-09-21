@@ -33,11 +33,11 @@ export default function Home() {
   return (
     <main className="flex min-h-screen flex-col items-center p-24">
       <h1 className={styles.dockerHeader}>LUKSO Docker factory 🚢🏭</h1>
-      <h2 className={styles.descriptionHeader}>
+      <p className={styles.descriptionHeaderAnimated}>
         LUKSO Docker factory is a tool that is used to generate your own node
-        docker-compose files. <br />
+        docker-compose.yaml files. <br />
         Set up your node in a matter of seconds.
-      </h2>
+      </p>
       <p className="mt-12">
         Note: this wizard is still WIP. For more information, please check the{' '}
         <a
@@ -49,34 +49,50 @@ export default function Home() {
         .
       </p>
       <div className="flex flex-col items-center gap-4 bg-gray-50 rounded-md p-2 pt-16 bg-opacity-0 w-full">
-        <p className={styles.instructionsParagraph}>
-          To start your node using LUKSO Docker Factory: <br />
-          1. Prepare a new folder for your node and enter it <br />
-          2. Select your clients <br />
-          3. Fill the settings <br />
-          4. Copy the generated docker-compose file below and paste it into your
-          node folder
-          <br />
-          5. Install configuration files by running following commands: <br />
+        <p className={styles.descriptionHeaderAnimated}>
+          To start your node using LUKSO Docker Factory:
         </p>
-        <SyntaxHighlighter
-          language="shell"
-          style={atelierCaveLight}
-          className={styles.scriptsContainer}
-        >
-          {'$ mkdir ' +
-            allSettings[Setting.ConfigsPath] +
-            '\n' +
-            '$ wget -O ' +
-            allSettings[Setting.ConfigsPath] +
-            '/genesis.ssz https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/genesis.ssz\n' +
-            '$ wget -O ' +
-            allSettings[Setting.ConfigsPath] +
-            '/genesis.json https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/genesis.json\n' +
-            '$ wget -O ' +
-            allSettings[Setting.ConfigsPath] +
-            '/config.yaml https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/config.yaml\n'}
-        </SyntaxHighlighter>
+        <ol className={styles.instructionsParagraph}>
+          <li>Prepare a new folder for your node and enter it</li>
+          <li>Select your clients</li>
+          <li>Fill the settings</li>
+          <li>
+            Copy the generated docker-compose.yaml file below and paste it into
+            your node folder
+          </li>
+          <li>
+            Install configuration files by running following commands:
+            <SyntaxHighlighter
+              language="shell"
+              style={atelierCaveLight}
+              className={styles.scriptsContainer}
+            >
+              {'$ mkdir ' +
+                allSettings[Setting.ConfigsPath] +
+                '\n' +
+                '$ wget -O ' +
+                allSettings[Setting.ConfigsPath] +
+                '/genesis.ssz https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/genesis.ssz\n' +
+                '$ wget -O ' +
+                allSettings[Setting.ConfigsPath] +
+                '/genesis.json https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/genesis.json\n' +
+                '$ wget -O ' +
+                allSettings[Setting.ConfigsPath] +
+                '/config.yaml https://raw.githubusercontent.com/lukso-network/network-configs/main/mainnet/shared/config.yaml\n'}
+            </SyntaxHighlighter>
+          </li>
+          <li>
+            Run your node using docker-compose up command (for more information
+            about docker-compose visit{' '}
+            <a
+              className="text-blue-600 hover:underline"
+              href="https://docs.docker.com/compose/install/"
+            >
+              this
+            </a>{' '}
+            page)
+          </li>
+        </ol>
         <div className="flex flex-row gap-4">
           <div className={styles.clientListContainer}>
             <h3 className={styles.nonDividingSectionHeader}>
