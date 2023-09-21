@@ -1,8 +1,11 @@
+@use '../../styles/colors';
+
 .dockerComposeContainer {
   border-radius: 5px;
   border-width: 5px;
-  border-color: #282c34;
+  border-color: colors.$lily;
   height: 100%;
-  width: 100%;
+  width: 600px;
   font-size: small;
+  align-self: flex-end;
 }

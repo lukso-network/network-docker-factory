@@ -1,17 +1,55 @@
+@use '../styles/colors';
+
+@keyframes fade-in {
+  0% {
+    opacity: 0
+  }
+  100% {
+    opacity: 1
+  }
+}
+
 .dockerHeader {
   font-size: xxx-large;
   font-family: sans-serif;
   font-weight: 600;
   padding: 2rem;
+  margin: 4rem;
   border-radius: 2rem;
-  border-color: #eff1f3;
-  background-color: #eff1f3;
+  border-color: colors.$lily;
+  background-color: colors.$lily;
+  animation: fade-in 1s;
+}
+
+.descriptionHeader {
+  font-family: sans-serif;
+  font-size: x-large;
+  padding: 2rem;
+  text-align: center;
+}
+
+.descriptionHeaderAnimated {
+  @extend .descriptionHeader;
+  animation: fade-in 1s;
+}
+
+.scriptsContainer {
+  border-radius: 5px;
+  border-width: 5px;
+  width: 840px;
+  border-color: colors.$lily;
+}
+
+.instructionsParagraph {
+  font-family: sans-serif;
+  font-size: large;
+  list-style: decimal;
 }
 
 .clientListContainer {
   padding: 1rem;
   height: min-content;
-  background-color: #eff1f3;
+  background-color: colors.$lily;
   border: 1px solid lightgrey;
   border-radius: 5px;
   display: flex;
