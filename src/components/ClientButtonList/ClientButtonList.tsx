@@ -16,20 +16,19 @@ const ClientButtonList: React.FC<Props> = ({
   selectedClient,
   onChange,
 }) => {
-  const clients: React.JSX.Element[] = [];
-
-  clientsList.forEach((clientOption) => {
-    clients.push(
-      <ClientButton
-        client={clientOption}
-        selectedClient={selectedClient}
-        selectedLayer={clientsLayer}
-        onChange={onChange}
-      />,
-    );
-  });
-
-  return <div>{clients}</div>;
+  return (
+    <div>
+      {clientsList.map((clientOption) => (
+        <ClientButton
+          key={clientOption}
+          client={clientOption}
+          selectedClient={selectedClient}
+          selectedLayer={clientsLayer}
+          onChange={onChange}
+        />
+      ))}
+    </div>
+  );
 };
 
 export default ClientButtonList;
