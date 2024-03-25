@@ -1,4 +1,4 @@
-import { Setting, Settings } from '@/types/settings';
+import { Setting, Settings, ClientVersion } from '@/types/settings';
 
 // NOTE: those are MAINNET bootnodes
 const executionBootnodes =
@@ -17,7 +17,7 @@ const noneTemplate = (_: Settings): string => {
 const gethTemplate = (s: Settings): string => {
   return `
   init-geth:
-    image: ethereum/client-go:latest
+    image: ethereum/client-go:${ClientVersion.Geth}
     container_name: geth-init
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -26,7 +26,7 @@ const gethTemplate = (s: Settings): string => {
       --datadir=/execution_data init /configs/genesis.json
 
   geth:
-    image: ethereum/client-go:latest
+    image: ethereum/client-go:${ClientVersion.Geth}
     container_name: geth
     depends_on:
       - init-geth
@@ -56,7 +56,7 @@ const gethTemplate = (s: Settings): string => {
       --metrics
       --metrics.addr "0.0.0.0"
       --miner.gaslimit 42000000
-      --miner.gasprice 4200000000
+      --miner.gasprice 1000000000
       --nat extip:${s[Setting.ExternalIP]}
     network_mode: host
     logging:
@@ -68,7 +68,7 @@ const gethTemplate = (s: Settings): string => {
 const erigonTemplate = (s: Settings): string => {
   return `
   init-erigon:
-    image: thorax/erigon:latest
+    image: thorax/erigon:${ClientVersion.Erigon}
     container_name: init-erigon
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -77,7 +77,7 @@ const erigonTemplate = (s: Settings): string => {
       --datadir=/execution_data init /configs/genesis.json
 
   erigon:
-    image: thorax/erigon:latest
+    image: thorax/erigon:${ClientVersion.Erigon}
     container_name: erigon
     depends_on:
       - init-erigon
@@ -115,7 +115,7 @@ const erigonTemplate = (s: Settings): string => {
 const besuTemplate = (s: Settings): string => {
   return `
   besu:
-    image: hyperledger/besu:latest
+    image: hyperledger/besu:${ClientVersion.Besu}
     container_name: besu
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -147,7 +147,7 @@ const besuTemplate = (s: Settings): string => {
 const prysmTemplate = (s: Settings): string => {
   return `
   prysm_beacon:
-    image: prysmaticlabs/prysm-beacon-chain:latest
+    image: prysmaticlabs/prysm-beacon-chain:${ClientVersion.Prysm}
     container_name: prysm_beacon
     volumes:
       - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
@@ -186,7 +186,7 @@ const prysmTemplate = (s: Settings): string => {
 const lighthouseTemplate = (s: Settings): string => {
   return `
   lighthouse:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse
     restart: unless-stopped
     volumes:
@@ -222,7 +222,7 @@ const lighthouseTemplate = (s: Settings): string => {
 const tekuTemplate = (s: Settings): string => {
   return `
   teku:
-    image: consensys/teku:latest
+    image: consensys/teku:${ClientVersion.Teku}
     container_name: teku
     volumes:
       - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
@@ -261,7 +261,7 @@ const tekuTemplate = (s: Settings): string => {
 const prysmValidatorTemplate = (s: Settings): string => {
   return `
   prysm_validator_import:
-    image: prysmaticlabs/prysm-validator:latest
+    image: prysmaticlabs/prysm-validator:${ClientVersion.Prysm}
     container_name: prysm_validator_import
     volumes:
       - ${s[Setting.KeystorePath]}:/keystore
@@ -276,7 +276,7 @@ const prysmValidatorTemplate = (s: Settings): string => {
       --account-password-file=/tmp/secrets/password.txt
 
   prysm_validator:
-    image: prysmaticlabs/prysm-validator:latest
+    image: prysmaticlabs/prysm-validator:${ClientVersion.Prysm}
     container_name: prysm_validator
     depends_on:
       prysm_beacon:
@@ -311,7 +311,7 @@ const prysmValidatorTemplate = (s: Settings): string => {
 const lighthouseValidatorTemplate = (s: Settings): string => {
   return `
   lighthouse-validator-import:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse-validator-import
     volumes:
       - ${s[Setting.KeystorePath]}:/keystore
@@ -325,7 +325,7 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
       --reuse-password
 
   lighthouse-validator:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse-validator
     depends_on:
       lighthouse:
@@ -354,7 +354,7 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
 const tekuValidatorTemplate = (s: Settings): string => {
   return `
   teku:
-    image: consensys/teku:latest
+    image: consensys/teku:${ClientVersion.Teku}
     container_name: teku
     volumes:
       - ${s[Setting.ConsensusDatadirPath]}:/consensus_data

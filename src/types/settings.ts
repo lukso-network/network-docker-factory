@@ -30,3 +30,12 @@ export const defaultSettings: Settings = {
   [Setting.ConsensusDatadirPath]: './data/consensus',
   [Setting.ValidatorDatadirPath]: './data/validator',
 };
+
+export enum ClientVersion {
+  Geth = 'v1.13.19',
+  Erigon = 'v2.59.3',
+  Besu = '24.3.0',
+  Prysm = 'v5.0.1',
+  Lighthouse = 'v5.1.2',
+  Teku = '24.3.0',
+}
