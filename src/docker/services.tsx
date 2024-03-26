@@ -253,6 +253,8 @@ const tekuTemplate = (s: Settings): string => {
       --rest-api-host-allowlist=*
       --rest-api-interface 0.0.0.0
       --rest-api-cors-origins=*
+      --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
+      --ignore-weak-subjectivity-period-enabled
     network_mode: host
     logging:
       driver: "local"
@@ -355,36 +357,26 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
 
 const tekuValidatorTemplate = (s: Settings): string => {
   return `
-  teku:
+  teku_validator:
     image: consensys/teku:${ClientVersion.Teku}
     container_name: teku
     volumes:
-      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
       - ${s[Setting.ConfigsPath]}:/configs
+      - ${s[Setting.KeystorePath]}:/keystore
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
-    command: >
-      --initial-state /configs/genesis.ssz
-      --network /configs/config.yaml
-      --data-path /consensus_data
-      --p2p-discovery-bootnodes ${consensusBootnodes}
-      --ee-endpoint http://localhost:8551
-      --ee-jwt-secret-file /configs/jwt.hex
+    command: > vc
+      --beacon-node-api-endpoint: http://localhost:5051
+      --validator-keys: /keystore
+      --data-path: ./testnet-data/validator
+      --network: /configs/config.yaml
+      --metrics-enabled: true
+      --metrics-port: 8009
       --validators-proposer-default-fee-recipient ${
         s[Setting.FeeRecipientAddress]
       }
-      --p2p-interface 0.0.0.0
-      --p2p-port 9000
-      --p2p-peer-lower-bound 0
-      --p2p-peer-upper-bound 250
-      --p2p-subscribe-all-subnets-enabled
-      --metrics-enabled
-      --metrics-interface 0.0.0.0
-      --rest-api-enabled
-      --rest-api-host-allowlist=*
-      --rest-api-interface 0.0.0.0
-      --rest-api-cors-origins=*
     network_mode: host
     logging:
       driver: "local"
