@@ -90,7 +90,7 @@ const erigonTemplate = (s: Settings): string => {
     command: >
       --datadir=/execution_data
       --networkid=42
-      --externalcl
+      --db.size.limit=8TB
       --miner.gaslimit=42000000
       --authrpc.jwtsecret=/configs/jwt.hex
       --snapshots=0
@@ -176,6 +176,7 @@ const prysmTemplate = (s: Settings): string => {
       --block-batch-limit 512
       --block-batch-limit-burst-factor 10
       --p2p-host-ip ${s[Setting.ExternalIP]}
+      --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host
     logging:
       driver: "local"
@@ -194,7 +195,7 @@ const lighthouseTemplate = (s: Settings): string => {
       - ${s[Setting.ConfigsPath]}:/configs
     command:
       - lighthouse
-      - --testnet-dir=/configs/shared
+      - --testnet-dir=/configs
       - bn
       - --datadir=/consensus_data
       - --listen-address=0.0.0.0
@@ -216,6 +217,7 @@ const lighthouseTemplate = (s: Settings): string => {
       - --suggested-fee-recipient=${s[Setting.FeeRecipientAddress]}
       - --boot-nodes=${consensusBootnodes}
       - --slots-per-restore-point=32
+      - --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host`;
 };
 
@@ -340,7 +342,7 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
     stop_grace_period: 2m
     command: >
       lighthouse vc
-      --testnet-dir=/configs/shared
+      --testnet-dir=/configs
       --validators-dir=/validator_data/validators
       --beacon-nodes=http://127.0.0.1:4000
       --init-slashing-protection

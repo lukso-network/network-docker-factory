@@ -32,8 +32,8 @@ export const defaultSettings: Settings = {
 };
 
 export enum ClientVersion {
-  Geth = 'v1.13.19',
-  Erigon = 'v2.59.3',
+  Geth = 'v1.13.14',
+  Erigon = 'v2.59.0',
   Besu = '24.3.0',
   Prysm = 'v5.0.1',
   Lighthouse = 'v5.1.2',
