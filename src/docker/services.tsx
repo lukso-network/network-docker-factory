@@ -1,4 +1,4 @@
-import { Setting, Settings, ClientVersion } from '@/types/settings';
+import { Setting, Settings } from '@/types/settings';
 
 // NOTE: those are MAINNET bootnodes
 const executionBootnodes =
@@ -412,4 +412,14 @@ export const validatorServices: Record<Client, templateFunc> = {
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
+};
+
+export const ClientVersion: Record<Client, string> = {
+  [Client.GETH]: 'v1.13.14',
+  [Client.ERIGON]: 'v2.59.0',
+  [Client.BESU]: '24.3.0',
+  [Client.PRYSM]: 'v5.0.1',
+  [Client.LIGHTHOUSE]: 'v5.1.2',
+  [Client.TEKU]: '24.3.0',
+  [Client.NONE]: '',
 };
