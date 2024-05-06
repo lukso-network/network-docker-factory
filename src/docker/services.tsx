@@ -17,7 +17,7 @@ const noneTemplate = (_: Settings): string => {
 const gethTemplate = (s: Settings): string => {
   return `
   init-geth:
-    image: ethereum/client-go:latest
+    image: ethereum/client-go:${ClientVersion.Geth}
     container_name: geth-init
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -26,7 +26,7 @@ const gethTemplate = (s: Settings): string => {
       --datadir=/execution_data init /configs/genesis.json
 
   geth:
-    image: ethereum/client-go:latest
+    image: ethereum/client-go:${ClientVersion.Geth}
     container_name: geth
     depends_on:
       - init-geth
@@ -56,7 +56,7 @@ const gethTemplate = (s: Settings): string => {
       --metrics
       --metrics.addr "0.0.0.0"
       --miner.gaslimit 42000000
-      --miner.gasprice 4200000000
+      --miner.gasprice 1000000000
       --nat extip:${s[Setting.ExternalIP]}
     network_mode: host
     logging:
@@ -68,7 +68,7 @@ const gethTemplate = (s: Settings): string => {
 const erigonTemplate = (s: Settings): string => {
   return `
   init-erigon:
-    image: thorax/erigon:latest
+    image: thorax/erigon:${ClientVersion.Erigon}
     container_name: init-erigon
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -77,7 +77,7 @@ const erigonTemplate = (s: Settings): string => {
       --datadir=/execution_data init /configs/genesis.json
 
   erigon:
-    image: thorax/erigon:latest
+    image: thorax/erigon:${ClientVersion.Erigon}
     container_name: erigon
     depends_on:
       - init-erigon
@@ -90,7 +90,7 @@ const erigonTemplate = (s: Settings): string => {
     command: >
       --datadir=/execution_data
       --networkid=42
-      --externalcl
+      --db.size.limit=8TB
       --miner.gaslimit=42000000
       --authrpc.jwtsecret=/configs/jwt.hex
       --snapshots=0
@@ -115,7 +115,7 @@ const erigonTemplate = (s: Settings): string => {
 const besuTemplate = (s: Settings): string => {
   return `
   besu:
-    image: hyperledger/besu:latest
+    image: hyperledger/besu:${ClientVersion.Besu}
     container_name: besu
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -147,7 +147,7 @@ const besuTemplate = (s: Settings): string => {
 const prysmTemplate = (s: Settings): string => {
   return `
   prysm_beacon:
-    image: prysmaticlabs/prysm-beacon-chain:latest
+    image: prysmaticlabs/prysm-beacon-chain:${ClientVersion.Prysm}
     container_name: prysm_beacon
     volumes:
       - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
@@ -176,6 +176,7 @@ const prysmTemplate = (s: Settings): string => {
       --block-batch-limit 512
       --block-batch-limit-burst-factor 10
       --p2p-host-ip ${s[Setting.ExternalIP]}
+      --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host
     logging:
       driver: "local"
@@ -186,7 +187,7 @@ const prysmTemplate = (s: Settings): string => {
 const lighthouseTemplate = (s: Settings): string => {
   return `
   lighthouse:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse
     restart: unless-stopped
     volumes:
@@ -194,7 +195,7 @@ const lighthouseTemplate = (s: Settings): string => {
       - ${s[Setting.ConfigsPath]}:/configs
     command:
       - lighthouse
-      - --testnet-dir=/configs/shared
+      - --testnet-dir=/configs
       - bn
       - --datadir=/consensus_data
       - --listen-address=0.0.0.0
@@ -216,13 +217,14 @@ const lighthouseTemplate = (s: Settings): string => {
       - --suggested-fee-recipient=${s[Setting.FeeRecipientAddress]}
       - --boot-nodes=${consensusBootnodes}
       - --slots-per-restore-point=32
+      - --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host`;
 };
 
 const tekuTemplate = (s: Settings): string => {
   return `
   teku:
-    image: consensys/teku:latest
+    image: consensys/teku:${ClientVersion.Teku}
     container_name: teku
     volumes:
       - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
@@ -251,6 +253,8 @@ const tekuTemplate = (s: Settings): string => {
       --rest-api-host-allowlist=*
       --rest-api-interface 0.0.0.0
       --rest-api-cors-origins=*
+      --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
+      --ignore-weak-subjectivity-period-enabled
     network_mode: host
     logging:
       driver: "local"
@@ -261,7 +265,7 @@ const tekuTemplate = (s: Settings): string => {
 const prysmValidatorTemplate = (s: Settings): string => {
   return `
   prysm_validator_import:
-    image: prysmaticlabs/prysm-validator:latest
+    image: prysmaticlabs/prysm-validator:${ClientVersion.Prysm}
     container_name: prysm_validator_import
     volumes:
       - ${s[Setting.KeystorePath]}:/keystore
@@ -276,7 +280,7 @@ const prysmValidatorTemplate = (s: Settings): string => {
       --account-password-file=/tmp/secrets/password.txt
 
   prysm_validator:
-    image: prysmaticlabs/prysm-validator:latest
+    image: prysmaticlabs/prysm-validator:${ClientVersion.Prysm}
     container_name: prysm_validator
     depends_on:
       prysm_beacon:
@@ -311,7 +315,7 @@ const prysmValidatorTemplate = (s: Settings): string => {
 const lighthouseValidatorTemplate = (s: Settings): string => {
   return `
   lighthouse-validator-import:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse-validator-import
     volumes:
       - ${s[Setting.KeystorePath]}:/keystore
@@ -325,7 +329,7 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
       --reuse-password
 
   lighthouse-validator:
-    image: sigp/lighthouse:latest
+    image: sigp/lighthouse:${ClientVersion.Lighthouse}
     container_name: lighthouse-validator
     depends_on:
       lighthouse:
@@ -340,7 +344,7 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
     stop_grace_period: 2m
     command: >
       lighthouse vc
-      --testnet-dir=/configs/shared
+      --testnet-dir=/configs
       --validators-dir=/validator_data/validators
       --beacon-nodes=http://127.0.0.1:4000
       --init-slashing-protection
@@ -353,36 +357,26 @@ const lighthouseValidatorTemplate = (s: Settings): string => {
 
 const tekuValidatorTemplate = (s: Settings): string => {
   return `
-  teku:
-    image: consensys/teku:latest
+  teku_validator:
+    image: consensys/teku:${ClientVersion.Teku}
     container_name: teku
     volumes:
-      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
       - ${s[Setting.ConfigsPath]}:/configs
+      - ${s[Setting.KeystorePath]}:/keystore
     restart: unless-stopped
     stop_signal: SIGINT
     stop_grace_period: 2m
-    command: >
-      --initial-state /configs/genesis.ssz
-      --network /configs/config.yaml
-      --data-path /consensus_data
-      --p2p-discovery-bootnodes ${consensusBootnodes}
-      --ee-endpoint http://localhost:8551
-      --ee-jwt-secret-file /configs/jwt.hex
+    command: > vc
+      --beacon-node-api-endpoint: http://localhost:5051
+      --validator-keys: /keystore
+      --data-path: ./testnet-data/validator
+      --network: /configs/config.yaml
+      --metrics-enabled: true
+      --metrics-port: 8009
       --validators-proposer-default-fee-recipient ${
         s[Setting.FeeRecipientAddress]
       }
-      --p2p-interface 0.0.0.0
-      --p2p-port 9000
-      --p2p-peer-lower-bound 0
-      --p2p-peer-upper-bound 250
-      --p2p-subscribe-all-subnets-enabled
-      --metrics-enabled
-      --metrics-interface 0.0.0.0
-      --rest-api-enabled
-      --rest-api-host-allowlist=*
-      --rest-api-interface 0.0.0.0
-      --rest-api-cors-origins=*
     network_mode: host
     logging:
       driver: "local"
@@ -418,4 +412,14 @@ export const validatorServices: Record<Client, templateFunc> = {
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
+};
+
+export const ClientVersion: Record<Client, string> = {
+  [Client.GETH]: 'v1.14.0',
+  [Client.ERIGON]: 'v2.59.3',
+  [Client.BESU]: '24.4.0',
+  [Client.PRYSM]: 'v5.0.3',
+  [Client.LIGHTHOUSE]: 'v5.1.3',
+  [Client.TEKU]: '24.4.0',
+  [Client.NONE]: '',
 };

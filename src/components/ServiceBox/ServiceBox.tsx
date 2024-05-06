@@ -24,7 +24,7 @@ const ServiceBox: React.FC<Props> = ({
     validatorService = validatorServices[consensusClient](settings);
   }
 
-  const template = `version: 3.8
+  const template = `version: "3.8"
 services:
 ${clientServices[executionClient](settings)}
 ${clientServices[consensusClient](settings)}
