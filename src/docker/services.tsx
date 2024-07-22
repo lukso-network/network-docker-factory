@@ -143,7 +143,7 @@ const nethermindTemplate = (s: Settings): string => {
       driver: "local"
       options:
         max-size: "100m"`;
-}
+};
 
 const besuTemplate = (s: Settings): string => {
   return `
