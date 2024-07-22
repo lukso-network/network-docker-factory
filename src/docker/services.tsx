@@ -112,6 +112,39 @@ const erigonTemplate = (s: Settings): string => {
         max-size: "100m"`;
 };
 
+const nethermindTemplate = (s: Settings): string => {
+  return `
+  nethermind:
+    image: nethermind/nethermind:${ClientVersion.Nethermind}
+    container_name: nethermind
+    volumes:
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      --config=none.cfg
+      --Init.ChainSpecPath=/configs/chainspec.json
+      --Init.GenesisHash=$GENESIS_HASH
+      --Init.BaseDbPath=/execution_data
+      --Sync.SnapSync=true
+      --JsonRpc.Host=localhost
+      --JsonRpc.Port=8551
+      --JsonRpc.Enabled=true
+      --JsonRpc.EnabledModules=["eth","web3","net","engine"]
+      --JsonRpc.JwtSecretFile=/configs/jwt.hex
+      --Discovery.Bootnodes=${executionBootnodes}
+      --Merge.Enabled=true
+      --KeyStore.KeyStoreDirectory=/execution_data/keystore
+      --Network.MaxActivePeers=25
+    network_mode: host
+    logging:
+      driver: "local"
+      options:
+        max-size: "100m"`;
+}
+
 const besuTemplate = (s: Settings): string => {
   return `
   besu:
@@ -389,6 +422,7 @@ export enum Client {
   GETH = 'Geth',
   ERIGON = 'Erigon',
   BESU = 'Besu',
+  NETHERMIND = 'Nethermind',
   PRYSM = 'Prysm',
   LIGHTHOUSE = 'Lighthouse',
   TEKU = 'Teku',
@@ -399,6 +433,7 @@ export const clientServices: Record<Client, templateFunc> = {
   [Client.GETH]: gethTemplate,
   [Client.ERIGON]: erigonTemplate,
   [Client.BESU]: besuTemplate,
+  [Client.NETHERMIND]: nethermindTemplate,
   [Client.PRYSM]: prysmTemplate,
   [Client.LIGHTHOUSE]: lighthouseTemplate,
   [Client.TEKU]: tekuTemplate,
@@ -409,17 +444,19 @@ export const validatorServices: Record<Client, templateFunc> = {
   [Client.GETH]: noneTemplate,
   [Client.ERIGON]: noneTemplate,
   [Client.BESU]: noneTemplate,
+  [Client.NETHERMIND]: noneTemplate,
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
 };
 
 export const ClientVersion: Record<Client, string> = {
-  [Client.GETH]: 'v1.13.15',
-  [Client.ERIGON]: 'v2.59.3',
-  [Client.BESU]: '24.4.0',
-  [Client.PRYSM]: 'v4.2.1',
-  [Client.LIGHTHOUSE]: 'v5.1.3',
-  [Client.TEKU]: '24.4.0',
+  [Client.GETH]: 'v1.14.7',
+  [Client.ERIGON]: 'v2.60.4',
+  [Client.BESU]: '24.7.0',
+  [Client.NETHERMIND]: '1.27.0',
+  [Client.PRYSM]: 'v5.0.4',
+  [Client.LIGHTHOUSE]: 'v5.2.1',
+  [Client.TEKU]: '24.6.1',
   [Client.NONE]: '',
 };

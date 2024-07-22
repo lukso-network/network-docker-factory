@@ -101,7 +101,7 @@ export default function Home() {
               Execution clients:
             </h3>
             <ClientButtonList
-              clientsList={[Client.GETH, Client.ERIGON, Client.BESU]}
+              clientsList={[Client.GETH, Client.ERIGON, Client.NETHERMIND, Client.BESU]}
               clientsLayer={'execution'}
               selectedClient={selectedExecution}
               onChange={(newValue) => {
