@@ -47,6 +47,7 @@ const gethTemplate = (s: Settings): string => {
       --http.addr "0.0.0.0"
       --http.corsdomain "*"
       --http.vhosts "*"
+      --maxpeers 50
       --ipcdisable
       --authrpc.jwtsecret /configs/jwt.hex
       --datadir=/execution_data
@@ -99,6 +100,7 @@ const erigonTemplate = (s: Settings): string => {
       --http.addr="0.0.0.0"
       --http.api="erigon,engine"
       --http.vhosts="*"
+      --maxpeers=100
       --authrpc.addr="0.0.0.0"
       --authrpc.port=8551
       --authrpc.vhosts="*"
@@ -163,6 +165,7 @@ const besuTemplate = (s: Settings): string => {
       --engine-jwt-secret=/configs/jwt.hex
       --nat-method=DOCKER
       --p2p-host="${s[Setting.ExternalIP]}"
+      --max-peers-25
       --rpc-http-enabled
       --rpc-http-host="0.0.0.0"
       --rpc-http-apis="ETH,NET"
@@ -202,7 +205,7 @@ const prysmTemplate = (s: Settings): string => {
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
       --verbosity info
-      --p2p-max-peers 250
+      --p2p-max-peers 70
       --subscribe-all-subnets
       --minimum-peers-per-subnet 0
       --contract-deployment-block 0
@@ -238,6 +241,7 @@ const lighthouseTemplate = (s: Settings): string => {
       - --http-port=4000
       - --enr-udp-port=9000
       - --enr-tcp-port=9000
+      - --target-peers=100
       - --discovery-port=9000
       - --enable-private-discovery
       - --enr-address=${s[Setting.ExternalIP]}
@@ -278,7 +282,7 @@ const tekuTemplate = (s: Settings): string => {
       --p2p-interface 0.0.0.0
       --p2p-port 9000
       --p2p-peer-lower-bound 0
-      --p2p-peer-upper-bound 250
+      --p2p-peer-upper-bound 100
       --p2p-subscribe-all-subnets-enabled
       --metrics-enabled
       --metrics-interface 0.0.0.0
