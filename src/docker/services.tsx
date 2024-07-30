@@ -137,7 +137,7 @@ const nethermindTemplate = (s: Settings): string => {
       --Discovery.Bootnodes=${executionBootnodes}
       --Merge.Enabled=true
       --KeyStore.KeyStoreDirectory=/execution_data/keystore
-      --Network.MaxActivePeers=25
+      --Network.MaxActivePeers=50
     network_mode: host
     logging:
       driver: "local"
