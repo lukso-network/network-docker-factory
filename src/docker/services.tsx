@@ -47,6 +47,7 @@ const gethTemplate = (s: Settings): string => {
       --http.addr "0.0.0.0"
       --http.corsdomain "*"
       --http.vhosts "*"
+      --maxpeers 50
       --ipcdisable
       --authrpc.jwtsecret /configs/jwt.hex
       --datadir=/execution_data
@@ -99,12 +100,46 @@ const erigonTemplate = (s: Settings): string => {
       --http.addr="0.0.0.0"
       --http.api="erigon,engine"
       --http.vhosts="*"
+      --maxpeers=100
       --authrpc.addr="0.0.0.0"
       --authrpc.port=8551
       --authrpc.vhosts="*"
       --bootnodes="${executionBootnodes}"
       --metrics
       --metrics.addr="0.0.0.0"
+    network_mode: host
+    logging:
+      driver: "local"
+      options:
+        max-size: "100m"`;
+};
+
+const nethermindTemplate = (s: Settings): string => {
+  return `
+  nethermind:
+    image: nethermind/nethermind:${ClientVersion.Nethermind}
+    container_name: nethermind
+    volumes:
+      - ${s[Setting.ExecutionDatadirPath]}:/execution_data
+      - ${s[Setting.ConfigsPath]}:/configs
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      --config=none.cfg
+      --Init.ChainSpecPath=/configs/chainspec.json
+      --Init.GenesisHash=$GENESIS_HASH
+      --Init.BaseDbPath=/execution_data
+      --Sync.SnapSync=true
+      --JsonRpc.Host=localhost
+      --JsonRpc.Port=8551
+      --JsonRpc.Enabled=true
+      --JsonRpc.EnabledModules=["eth","web3","net","engine"]
+      --JsonRpc.JwtSecretFile=/configs/jwt.hex
+      --Discovery.Bootnodes=${executionBootnodes}
+      --Merge.Enabled=true
+      --KeyStore.KeyStoreDirectory=/execution_data/keystore
+      --Network.MaxActivePeers=50
     network_mode: host
     logging:
       driver: "local"
@@ -130,6 +165,7 @@ const besuTemplate = (s: Settings): string => {
       --engine-jwt-secret=/configs/jwt.hex
       --nat-method=DOCKER
       --p2p-host="${s[Setting.ExternalIP]}"
+      --max-peers-25
       --rpc-http-enabled
       --rpc-http-host="0.0.0.0"
       --rpc-http-apis="ETH,NET"
@@ -169,7 +205,7 @@ const prysmTemplate = (s: Settings): string => {
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
       --verbosity info
-      --p2p-max-peers 250
+      --p2p-max-peers 70
       --subscribe-all-subnets
       --minimum-peers-per-subnet 0
       --contract-deployment-block 0
@@ -205,6 +241,7 @@ const lighthouseTemplate = (s: Settings): string => {
       - --http-port=4000
       - --enr-udp-port=9000
       - --enr-tcp-port=9000
+      - --target-peers=100
       - --discovery-port=9000
       - --enable-private-discovery
       - --enr-address=${s[Setting.ExternalIP]}
@@ -245,7 +282,7 @@ const tekuTemplate = (s: Settings): string => {
       --p2p-interface 0.0.0.0
       --p2p-port 9000
       --p2p-peer-lower-bound 0
-      --p2p-peer-upper-bound 250
+      --p2p-peer-upper-bound 100
       --p2p-subscribe-all-subnets-enabled
       --metrics-enabled
       --metrics-interface 0.0.0.0
@@ -389,6 +426,7 @@ export enum Client {
   GETH = 'Geth',
   ERIGON = 'Erigon',
   BESU = 'Besu',
+  NETHERMIND = 'Nethermind',
   PRYSM = 'Prysm',
   LIGHTHOUSE = 'Lighthouse',
   TEKU = 'Teku',
@@ -399,6 +437,7 @@ export const clientServices: Record<Client, templateFunc> = {
   [Client.GETH]: gethTemplate,
   [Client.ERIGON]: erigonTemplate,
   [Client.BESU]: besuTemplate,
+  [Client.NETHERMIND]: nethermindTemplate,
   [Client.PRYSM]: prysmTemplate,
   [Client.LIGHTHOUSE]: lighthouseTemplate,
   [Client.TEKU]: tekuTemplate,
@@ -409,17 +448,19 @@ export const validatorServices: Record<Client, templateFunc> = {
   [Client.GETH]: noneTemplate,
   [Client.ERIGON]: noneTemplate,
   [Client.BESU]: noneTemplate,
+  [Client.NETHERMIND]: noneTemplate,
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
 };
 
 export const ClientVersion: Record<Client, string> = {
-  [Client.GETH]: 'v1.14.0',
-  [Client.ERIGON]: 'v2.59.3',
-  [Client.BESU]: '24.4.0',
-  [Client.PRYSM]: 'v5.0.3',
-  [Client.LIGHTHOUSE]: 'v5.1.3',
-  [Client.TEKU]: '24.4.0',
+  [Client.GETH]: 'v1.14.7',
+  [Client.ERIGON]: 'v2.60.4',
+  [Client.BESU]: '24.7.0',
+  [Client.NETHERMIND]: '1.27.0',
+  [Client.PRYSM]: 'v5.0.4',
+  [Client.LIGHTHOUSE]: 'v5.2.1',
+  [Client.TEKU]: '24.6.1',
   [Client.NONE]: '',
 };
