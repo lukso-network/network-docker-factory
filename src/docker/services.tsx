@@ -299,6 +299,49 @@ const tekuTemplate = (s: Settings): string => {
         max-size: "100m"`;
 };
 
+const nimbus2Template = (s: Settings): string => {
+  return `
+  nimbus2_checkpoint:
+    image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
+    container_name: nimbus2_checkpoint
+    volumes:
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    command: >
+      trustedNodeSync
+      --network=/configs
+      --data-dir=/consensus_data
+      --trusted-node-url=https://checkpoints.mainnet.lukso.network
+
+  nimbus2:
+    image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
+    container_name: nimbus2
+    depends_on:
+      nimbus2_checkpoint:
+        condition: service_completed_successfully
+    volumes:
+      - ${s[Setting.ConsensusDatadirPath]}:/consensus_data
+      - ${s[Setting.ConfigsPath]}:/configs
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    network_mode: host
+    command: >
+      --network=/configs
+      --data-dir=/consensus_data
+      --bootstrap-file=/configs/bootnodes.txt
+      --genesis-state=/configs/genesis.ssz
+      --jwt-secret=/configs/jwt.hex
+      --el=['http://127.0.0.1:8551']
+      --nat=extip:${s[Setting.ExternalIP]}
+      --rest
+      --rest-address='127.0.0.1'
+      --rest-port=5052
+      --suggested-fee-recipient=${s[Setting.FeeRecipientAddress]}`;
+};
+
 const prysmValidatorTemplate = (s: Settings): string => {
   return `
   prysm_validator_import:
@@ -421,6 +464,44 @@ const tekuValidatorTemplate = (s: Settings): string => {
         max-size: "100m"`; // TODO: Make sure that Teku validator is integrated into consensus service (adding keystores flag instead of a whole new service)
 };
 
+const nimbus2ValidatorTemplate = (s: Settings): string => {
+  return `
+  nimbus2_validator_import:
+    image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
+    container_name: nimbus2_validator_import
+    volumes:
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+      - ${s[Setting.ConfigsPath]}:/configs
+      - ${s[Setting.KeystorePath]}:/keystore
+    command: >
+      deposits
+      import
+      --data-dir=/validator_data/wallet
+      --network=/configs
+      /keystore
+
+  nimbus_validator:
+    image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
+    container_name: nimbus2_validator
+    depends_on:
+      nimbus2_validator_import:
+        condition: service_completed_successfully
+      nimbus2:
+        condition: service_started
+    volumes:
+      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
+    restart: unless-stopped
+    stop_signal: SIGINT
+    stop_grace_period: 2m
+    network_mode: host
+    command: >
+      nimbus_validator_client
+      --data-dir=/validator_data
+      --validators-dir=/validator_data/wallet/validators
+      --secrets-dir=/validator_data/wallet/secrets
+      --beacon-node=['127.0.0.1:5052']`;
+};
+
 export enum Client {
   NONE = 'None',
   GETH = 'Geth',
@@ -430,6 +511,7 @@ export enum Client {
   PRYSM = 'Prysm',
   LIGHTHOUSE = 'Lighthouse',
   TEKU = 'Teku',
+  NIMBUS2 = 'Nimbus-eth2'
 }
 
 export const clientServices: Record<Client, templateFunc> = {
@@ -441,6 +523,7 @@ export const clientServices: Record<Client, templateFunc> = {
   [Client.PRYSM]: prysmTemplate,
   [Client.LIGHTHOUSE]: lighthouseTemplate,
   [Client.TEKU]: tekuTemplate,
+  [Client.NIMBUS2]: nimbus2Template,
 };
 
 export const validatorServices: Record<Client, templateFunc> = {
@@ -452,6 +535,7 @@ export const validatorServices: Record<Client, templateFunc> = {
   [Client.PRYSM]: prysmValidatorTemplate,
   [Client.LIGHTHOUSE]: lighthouseValidatorTemplate,
   [Client.TEKU]: tekuValidatorTemplate,
+  [Client.NIMBUS2]: nimbus2ValidatorTemplate,
 };
 
 export const ClientVersion: Record<Client, string> = {
@@ -462,5 +546,6 @@ export const ClientVersion: Record<Client, string> = {
   [Client.PRYSM]: 'v5.0.4',
   [Client.LIGHTHOUSE]: 'v5.2.1',
   [Client.TEKU]: '24.6.1',
+  [Client.NIMBUS2]: 'v24.10.0',
   [Client.NONE]: '',
 };
