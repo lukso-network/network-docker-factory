@@ -511,7 +511,7 @@ export enum Client {
   PRYSM = 'Prysm',
   LIGHTHOUSE = 'Lighthouse',
   TEKU = 'Teku',
-  NIMBUS2 = 'Nimbus-eth2'
+  NIMBUS2 = 'Nimbus-eth2',
 }
 
 export const clientServices: Record<Client, templateFunc> = {
