@@ -466,26 +466,10 @@ const tekuValidatorTemplate = (s: Settings): string => {
 
 const nimbus2ValidatorTemplate = (s: Settings): string => {
   return `
-  nimbus2_validator_import:
-    image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
-    container_name: nimbus2_validator_import
-    volumes:
-      - ${s[Setting.ValidatorDatadirPath]}:/validator_data
-      - ${s[Setting.ConfigsPath]}:/configs
-      - ${s[Setting.KeystorePath]}:/keystore
-    command: >
-      deposits
-      import
-      --data-dir=/validator_data/wallet
-      --network=/configs
-      /keystore
-
-  nimbus_validator:
+  nimbus2_validator:
     image: statusim/nimbus-eth2:multiarch-${ClientVersion['Nimbus-eth2']}
     container_name: nimbus2_validator
     depends_on:
-      nimbus2_validator_import:
-        condition: service_completed_successfully
       nimbus2:
         condition: service_started
     volumes:
