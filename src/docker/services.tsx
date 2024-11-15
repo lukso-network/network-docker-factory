@@ -57,7 +57,7 @@ const gethTemplate = (s: Settings): string => {
       --metrics
       --metrics.addr "0.0.0.0"
       --miner.gaslimit 42000000
-      --miner.gasprice 1000000000
+      --miner.gasprice 1000000
       --nat extip:${s[Setting.ExternalIP]}
     network_mode: host
     logging:
@@ -173,6 +173,7 @@ const besuTemplate = (s: Settings): string => {
       --bootnodes="${executionBootnodes}"
       --metrics-enabled
       --metrics-host="0.0.0.0"
+      --min-gas-price=1000
     network_mode: host
     logging:
       driver: "local"
