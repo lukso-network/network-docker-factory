@@ -115,7 +115,12 @@ export default function Home() {
             />
             <h3 className={styles.dividingSectionHeader}>Consensus clients:</h3>
             <ClientButtonList
-              clientsList={[Client.PRYSM, Client.LIGHTHOUSE, Client.TEKU]}
+              clientsList={[
+                Client.PRYSM,
+                Client.LIGHTHOUSE,
+                Client.TEKU,
+                Client.NIMBUS2,
+              ]}
               clientsLayer={'consensus'}
               selectedClient={selectedConsensus}
               onChange={(newValue) => {
