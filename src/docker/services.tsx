@@ -69,7 +69,7 @@ const gethTemplate = (s: Settings): string => {
 const erigonTemplate = (s: Settings): string => {
   return `
   init-erigon:
-    image: thorax/erigon:${ClientVersion.Erigon}
+    image: erigontech/erigon:${ClientVersion.Erigon}
     container_name: init-erigon
     volumes:
       - ${s[Setting.ExecutionDatadirPath]}:/execution_data
@@ -78,7 +78,7 @@ const erigonTemplate = (s: Settings): string => {
       --datadir=/execution_data init /configs/genesis.json
 
   erigon:
-    image: thorax/erigon:${ClientVersion.Erigon}
+    image: erigontech/erigon:${ClientVersion.Erigon}
     container_name: erigon
     depends_on:
       - init-erigon
