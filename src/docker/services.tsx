@@ -335,7 +335,7 @@ const nimbus2Template = (s: Settings): string => {
       --bootstrap-file=/configs/bootnodes.txt
       --genesis-state=/configs/genesis.ssz
       --jwt-secret=/configs/jwt.hex
-      --el=['http://127.0.0.1:8551']
+      --el=http://127.0.0.1:8551
       --nat=extip:${s[Setting.ExternalIP]}
       --rest
       --rest-address='127.0.0.1'
