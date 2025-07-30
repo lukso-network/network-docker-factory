@@ -94,7 +94,8 @@ const erigonTemplate = (s: Settings): string => {
       --db.size.limit=8TB
       --miner.gaslimit=42000000
       --authrpc.jwtsecret=/configs/jwt.hex
-      --snapshots=0
+      --prune.mode=full
+      --no-downloader=true
       --nat="extip:${s[Setting.ExternalIP]}"
       --http
       --http.addr="0.0.0.0"
