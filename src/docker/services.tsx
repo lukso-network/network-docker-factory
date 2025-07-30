@@ -524,13 +524,13 @@ export const validatorServices: Record<Client, templateFunc> = {
 };
 
 export const ClientVersion: Record<Client, string> = {
-  [Client.GETH]: 'v1.14.13',
-  [Client.ERIGON]: 'v2.61.0',
-  [Client.BESU]: '24.12.2',
-  [Client.NETHERMIND]: '1.30.3',
-  [Client.PRYSM]: 'v5.2.0',
-  [Client.LIGHTHOUSE]: 'v6.0.1',
-  [Client.TEKU]: '24.12.1',
-  [Client.NIMBUS2]: 'v24.12.0',
+  [Client.GETH]: 'v1.16.1',
+  [Client.ERIGON]: 'v3.012',
+  [Client.NETHERMIND]: '1.32.2',
+  [Client.BESU]: '25.7.0',
+  [Client.PRYSM]: 'v6.0.4',
+  [Client.LIGHTHOUSE]: 'v7.0.1',
+  [Client.TEKU]: '25.6.0',
+  [Client.NIMBUS2]: 'v25.5.0',
   [Client.NONE]: '',
 };
