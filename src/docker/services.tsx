@@ -208,8 +208,6 @@ const prysmTemplate = (s: Settings): string => {
       --rpc-host 0.0.0.0
       --verbosity info
       --p2p-max-peers 70
-      --subscribe-all-subnets
-      --minimum-peers-per-subnet 0
       --contract-deployment-block 0
       --block-batch-limit 512
       --block-batch-limit-burst-factor 10
