@@ -202,15 +202,13 @@ const prysmTemplate = (s: Settings): string => {
       --execution-endpoint=http://localhost:8551
       --jwt-secret=/configs/jwt.hex
       --suggested-fee-recipient ${s[Setting.FeeRecipientAddress]}
-      --min-sync-peers=0
+      --min-sync-peers=1
       --monitoring-host 0.0.0.0
       --grpc-gateway-host 0.0.0.0
       --rpc-host 0.0.0.0
       --verbosity info
       --p2p-max-peers 70
       --contract-deployment-block 0
-      --block-batch-limit 512
-      --block-batch-limit-burst-factor 10
       --p2p-host-ip ${s[Setting.ExternalIP]}
       --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host
@@ -253,7 +251,6 @@ const lighthouseTemplate = (s: Settings): string => {
       - --metrics-port=5054
       - --suggested-fee-recipient=${s[Setting.FeeRecipientAddress]}
       - --boot-nodes=${consensusBootnodes}
-      - --slots-per-restore-point=32
       - --checkpoint-sync-url=https://checkpoints.mainnet.lukso.network
     network_mode: host`;
 };
@@ -281,7 +278,7 @@ const tekuTemplate = (s: Settings): string => {
       }
       --p2p-interface 0.0.0.0
       --p2p-port 9000
-      --p2p-peer-lower-bound 0
+      --p2p-peer-lower-bound 1
       --p2p-peer-upper-bound 100
       --metrics-enabled
       --metrics-interface 0.0.0.0
