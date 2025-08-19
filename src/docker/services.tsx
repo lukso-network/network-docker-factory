@@ -519,7 +519,7 @@ export const validatorServices: Record<Client, templateFunc> = {
 };
 
 export const ClientVersion: Record<Client, string> = {
-  [Client.GETH]: 'v1.16.1',
+  [Client.GETH]: 'v1.15.11',
   [Client.ERIGON]: 'v3.012',
   [Client.NETHERMIND]: '1.32.2',
   [Client.BESU]: '25.7.0',
