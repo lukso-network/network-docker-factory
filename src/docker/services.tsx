@@ -522,7 +522,7 @@ export const ClientVersion: Record<Client, string> = {
   [Client.GETH]: 'v1.17.2',
   [Client.ERIGON]: 'v3.3.8',
   [Client.NETHERMIND]: '1.36.0',
-  [Client.BESU]: '26.1.0',
+  [Client.BESU]: '26.11.3',
   [Client.PRYSM]: 'v7.1.2',
   [Client.LIGHTHOUSE]: 'v8.1.1',
   [Client.TEKU]: '26.2.0',
